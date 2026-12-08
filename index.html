@@ -1,0 +1,2800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>turksandcaicoslistings.com | 8 Exclusive Turks & Caicos Properties</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            realtor: {
+              red: '#D92228',
+              redHover: '#B81C22',
+              dark: '#1A1A1A',
+              muted: '#595959',
+              light: '#F7F7F7',
+              border: '#E5E7EB',
+              teal: '#007A87',
+            }
+          },
+          boxShadow: {
+            'card': '0 2px 8px rgba(0, 0, 0, 0.08)',
+            'card-hover': '0 10px 26px rgba(0, 0, 0, 0.14)',
+            'search': '0 8px 30px rgba(0, 0, 0, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for clean portal feel */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f3f4f6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Map Pin Pulse & Active States */
+    .map-pin {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, color 0.15s ease;
+    }
+    .map-pin:hover, .map-pin.active {
+      transform: translate(-50%, -50%) scale(1.16);
+      z-index: 30;
+    }
+
+    /* Smooth transitions */
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-view {
+      animation: fadeInSlide 0.24s ease-out forwards;
+    }
+
+    /* Hide scrollbar for horizontal pill scroll on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-realtor-dark font-sans antialiased selection:bg-realtor-red selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1A. STANDARD GLOBAL HEADER (Shown on Hub, Map Search & Listing Pages) -->
+  <!-- ===================================================================== -->
+  <header id="global-header" class="sticky top-0 z-40 bg-white border-b border-realtor-border">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Left: Brand Logo + Main Navigation Links -->
+      <div class="flex items-center gap-6">
+        <!-- Logo -->
+        <button onclick="navigateTo('hub')" class="flex items-center gap-2 text-left group focus:outline-none cursor-pointer">
+          <div class="w-9 h-9 rounded-lg bg-realtor-red flex items-center justify-center text-white shadow-sm group-hover:bg-realtor-redHover transition shrink-0">
+            <!-- House + Taller Overarching Palm Tree Icon -->
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 14L8.5 9l6 5M4 13v7.5h9V13" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.25 20.5v-3.25a1.25 1.25 0 012.5 0v3.25" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.5 20.5C17.8 15.5 17 10.5 15 6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C12.5 4.2 9.2 4.5 7.2 6.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C12.2 6.2 10 7.6 8.8 9.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C14 3.5 12 2.5 9.8 3" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C17.2 4.2 19.8 4.6 21.5 6.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C17.5 6.2 19.5 7.8 20.5 10" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-extrabold text-[16px] sm:text-[18px] tracking-tight text-realtor-dark">turksandcaicos</span><span class="font-extrabold text-[16px] sm:text-[18px] tracking-tight text-realtor-red">listings</span><span class="text-xs font-bold text-realtor-muted">.com</span>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav class="hidden xl:flex items-center gap-1 text-[14px] font-semibold text-realtor-dark">
+          <button id="nav-link-rent" onclick="navigateTo('rent')" class="px-3 py-5 border-b-2 border-transparent hover:border-realtor-red hover:text-realtor-red transition cursor-pointer">Rent</button>
+          <button onclick="scrollToHubSection('islands-section')" class="px-3 py-5 border-b-2 border-transparent hover:border-realtor-red hover:text-realtor-red transition cursor-pointer">Islands</button>
+          <button onclick="scrollToHubSection('market-trends-section')" class="px-3 py-5 border-b-2 border-transparent hover:border-realtor-red hover:text-realtor-red transition cursor-pointer">TCI Tax Advantage</button>
+          <button id="nav-link-faq" onclick="navigateTo('faq')" class="px-3 py-5 border-b-2 border-transparent hover:border-realtor-red hover:text-realtor-red transition cursor-pointer">FAQ</button>
+        </nav>
+      </div>
+
+      <!-- Right: Quick Property Jumper + View Switcher + Saved Drawer -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Quick Ad Landing Page Preview Selector (For testing your 8 ad URLs) -->
+        <div class="hidden md:flex items-center gap-1.5 bg-gray-50 border border-realtor-border rounded-full px-3 py-1">
+          <span class="text-[11px] font-bold text-realtor-muted uppercase tracking-wider">Ad Landing (1–8):</span>
+          <select id="quick-property-select" onchange="handleQuickJump(this.value)" class="bg-transparent text-xs font-bold text-realtor-dark focus:outline-none cursor-pointer max-w-[175px]">
+            <option value="">Preview Ad Page...</option>
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <!-- View Mode Switcher Pill (List View vs Split Map View) -->
+        <div class="bg-gray-100 p-1 rounded-full border border-gray-200 flex items-center text-xs sm:text-[13px] font-semibold">
+          <button id="btn-view-hub" onclick="navigateTo('hub')" class="px-3 py-1.5 rounded-full bg-white text-realtor-dark shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-realtor-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>List View</span>
+          </button>
+          <button id="btn-view-map" onclick="navigateTo('map')" class="px-3 py-1.5 rounded-full text-realtor-muted hover:text-realtor-dark transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+            <span>Map View</span>
+          </button>
+        </div>
+
+        <!-- Saved Homes & Side-by-Side Compare Counter Badge -->
+        <button onclick="openSavedDrawer()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-gray-100 text-sm font-semibold text-realtor-dark transition cursor-pointer" title="Saved & Compare Properties">
+          <svg class="w-5 h-5 text-realtor-red" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="hidden sm:inline">Shortlist</span>
+          <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-realtor-dark text-white rounded-full">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1B. DISTRACTION-FREE CAMPAIGN HEADER (Shown ONLY on Landing Pages)    -->
+  <!-- ===================================================================== -->
+  <header id="landing-header" class="hidden sticky top-0 z-40 bg-white border-b border-realtor-border">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Exact Unified Brand Logo + Back to All 8 Properties -->
+      <div class="flex items-center gap-5">
+        <button onclick="navigateTo('hub')" class="flex items-center gap-2 text-left group focus:outline-none cursor-pointer">
+          <div class="w-9 h-9 rounded-lg bg-realtor-red flex items-center justify-center text-white shadow-sm group-hover:bg-realtor-redHover transition shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 14L8.5 9l6 5M4 13v7.5h9V13" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.25 20.5v-3.25a1.25 1.25 0 012.5 0v3.25" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.5 20.5C17.8 15.5 17 10.5 15 6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C12.5 4.2 9.2 4.5 7.2 6.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C12.2 6.2 10 7.6 8.8 9.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C14 3.5 12 2.5 9.8 3" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C17.2 4.2 19.8 4.6 21.5 6.8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 6C17.5 6.2 19.5 7.8 20.5 10" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-extrabold text-[16px] sm:text-[18px] tracking-tight text-realtor-dark">turksandcaicos</span><span class="font-extrabold text-[16px] sm:text-[18px] tracking-tight text-realtor-red">listings</span><span class="text-xs font-bold text-realtor-muted">.com</span>
+          </div>
+        </button>
+        <span class="text-gray-300 hidden md:inline">|</span>
+        <button onclick="navigateTo('hub')" class="hidden md:flex items-center gap-1 text-xs sm:text-sm font-semibold text-realtor-muted hover:text-realtor-dark transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          All Properties
+        </button>
+      </div>
+
+      <!-- Center: Active Property Pill -->
+      <div id="landing-header-title" class="hidden xl:flex items-center gap-2 text-xs font-bold text-realtor-dark bg-realtor-light px-3.5 py-1.5 rounded-full border border-realtor-border">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Right: Toggle to Listing Specs + Shortlist Counter + Primary Brand Red CTA -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="landing-to-listing-btn" onclick="switchActivePropertyMode('listing')" class="px-3.5 py-2 rounded-full border border-realtor-border bg-white hover:border-realtor-dark text-xs font-bold text-realtor-dark transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-realtor-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span class="hidden sm:inline">Full Specs & Calculator</span>
+          <span class="sm:hidden">MLS Specs</span>
+        </button>
+        <button onclick="openSavedDrawer()" class="relative flex items-center gap-1.5 px-3 py-2 rounded-full hover:bg-gray-100 text-xs sm:text-sm font-semibold text-realtor-dark transition cursor-pointer" title="Saved & Compare Properties">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-realtor-red" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span id="landing-saved-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-realtor-dark text-white rounded-full">2</span>
+        </button>
+        <button onclick="scrollToLandingCTA()" class="px-4 sm:px-5 py-2 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+          Schedule Viewing
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW A: PORTFOLIO HUB VIEW (Realtor.com Search-First Marketplace)     -->
+  <!-- ===================================================================== -->
+  <main id="hub-view" class="block animate-view">
+
+    <!-- 2A. SEARCH-FIRST HERO SECTION -->
+    <section class="relative w-full min-h-[450px] sm:min-h-[490px] flex items-center justify-center overflow-hidden bg-slate-900">
+      <img 
+        src="https://images.unsplash.com/photo-1790271975187-b74de75d5666?q=80&w=3433&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
+        onerror="this.src='https://placehold.co/1920x600/0f172a/ffffff?text=Grace+Bay+Turks+and+Caicos'"
+        alt="Turks and Caicos Turquoise Coastline" 
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/70"></div>
+
+      <!-- Centered Search Container -->
+      <div class="relative z-10 w-full max-w-[880px] mx-auto px-4 sm:px-6 py-12 text-center">
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-sm mb-6">
+          Find your piece of paradise<br class="hidden sm:inline" /> in Turks & Caicos
+        </h1>
+
+        <!-- Realtor.com White Underlined Category Tabs -->
+        <div id="hero-tabs" class="flex items-center justify-center gap-3 sm:gap-6 mb-4 overflow-x-auto no-scrollbar pb-1">
+          <button data-tab="Buy" onclick="setHeroTab('Buy')" class="hero-tab active text-white font-bold text-sm sm:text-[15px] pb-2 border-b-[3px] border-white whitespace-nowrap transition cursor-pointer">All Properties</button>
+          <button data-tab="Villa" onclick="setHeroTab('Villa')" class="hero-tab text-white/85 hover:text-white font-semibold text-sm sm:text-[15px] pb-2 border-b-[3px] border-transparent whitespace-nowrap transition cursor-pointer">Luxury Villas</button>
+          <button data-tab="Condo" onclick="setHeroTab('Condo')" class="hero-tab text-white/85 hover:text-white font-semibold text-sm sm:text-[15px] pb-2 border-b-[3px] border-transparent whitespace-nowrap transition cursor-pointer">Beachfront Condos</button>
+          <button data-tab="Land" onclick="setHeroTab('Land')" class="hero-tab text-white/85 hover:text-white font-semibold text-sm sm:text-[15px] pb-2 border-b-[3px] border-transparent whitespace-nowrap transition cursor-pointer">Oceanfront Land</button>
+          <button data-tab="Rent" onclick="navigateTo('rent')" class="hero-tab text-white/85 hover:text-white font-semibold text-sm sm:text-[15px] pb-2 border-b-[3px] border-transparent whitespace-nowrap transition cursor-pointer">Rentals</button>
+        </div>
+
+        <!-- Prominent Rounded Pill Search Bar -->
+        <form onsubmit="handleHeroSearch(event)" class="bg-white rounded-2xl sm:rounded-full p-2 shadow-search flex flex-col sm:flex-row items-stretch sm:items-center gap-2 max-w-[780px] mx-auto">
+          <div class="flex-1 flex items-center pl-4 pr-2 py-2 sm:py-1">
+            <svg class="w-5 h-5 text-realtor-muted shrink-0 mr-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input 
+              id="hero-search-input"
+              type="text" 
+              placeholder="Search by Villa Name, Island, Neighborhood, or MLS# (e.g. Grace Bay, Long Bay)" 
+              class="w-full text-[15px] text-realtor-dark placeholder-gray-500 font-medium focus:outline-none bg-transparent"
+            />
+            <button type="button" onclick="document.getElementById('hero-search-input').value=''" class="text-xs text-gray-400 hover:text-gray-700 px-2 cursor-pointer">Clear</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button 
+              type="button"
+              onclick="navigateTo('map')"
+              class="hidden md:inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-sm font-semibold text-realtor-dark bg-gray-100 hover:bg-gray-200 transition whitespace-nowrap cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-realtor-red" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              Map View
+            </button>
+            <button 
+              type="submit" 
+              class="w-full sm:w-auto px-7 py-3.5 rounded-xl sm:rounded-full bg-realtor-red hover:bg-realtor-redHover text-white font-bold text-[15px] tracking-wide shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Search</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Filter Pills under Search Bar -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+          <span class="text-white/80 mr-1">Popular searches:</span>
+          <button onclick="quickSearchPreset('Grace Bay', 'All')" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/25 backdrop-blur-sm transition cursor-pointer">Grace Bay</button>
+          <button onclick="quickSearchPreset('Long Bay', 'Villa')" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/25 backdrop-blur-sm transition cursor-pointer">Long Bay Villas</button>
+          <button onclick="quickSearchPreset('', 'Beachfront')" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/25 backdrop-blur-sm transition cursor-pointer">Beachfront Estates</button>
+          <button onclick="quickSearchPreset('Leeward', 'Canal Front')" class="px-3 py-1.5 rounded-full bg-black/45 hover:bg-black/65 text-white border border-white/25 backdrop-blur-sm transition cursor-pointer">Leeward Canal + Dock</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. FEATURED PROPERTIES GRID (Dual-Experience Cards) -->
+    <section id="featured-portfolio-section" class="max-w-[1380px] mx-auto px-4 sm:px-6 pt-12 pb-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-2xl sm:text-[28px] font-extrabold text-realtor-dark tracking-tight">Featured Properties</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-realtor-red text-xs font-bold border border-red-200">Top Picks</span>
+          </div>
+          <p class="text-sm text-realtor-muted mt-1 max-w-2xl">
+            Every property below connects to both an <strong class="text-realtor-dark">Editorial Landing Page</strong> (storytelling & campaign conversion) and a <strong class="text-realtor-dark">Listing Page</strong> (full MLS specs, bento gallery & TCI Stamp Duty calculator).
+          </p>
+        </div>
+
+        <!-- Inline Quick Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="setHomeGridFilter('All')" class="home-grid-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-realtor-dark text-white transition whitespace-nowrap cursor-pointer">All Properties</button>
+          <button onclick="setHomeGridFilter('Villa')" class="home-grid-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-realtor-border text-realtor-dark hover:border-realtor-dark transition whitespace-nowrap cursor-pointer">Luxury Villas (5)</button>
+          <button onclick="setHomeGridFilter('Condo')" class="home-grid-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-realtor-border text-realtor-dark hover:border-realtor-dark transition whitespace-nowrap cursor-pointer">Condos (2)</button>
+          <button onclick="setHomeGridFilter('Land')" class="home-grid-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-realtor-border text-realtor-dark hover:border-realtor-dark transition whitespace-nowrap cursor-pointer">Oceanfront Land (1)</button>
+        </div>
+      </div>
+
+      <!-- 4-Column Responsive Property Cards Container -->
+      <div id="homepage-listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 2C. BROWSE BY ISLAND & NEIGHBORHOOD TILES -->
+    <section id="islands-section" class="max-w-[1380px] mx-auto px-4 sm:px-6 pt-10 pb-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <h2 class="text-2xl sm:text-[26px] font-extrabold text-realtor-dark tracking-tight">Browse by Island & Neighborhood</h2>
+          <p class="text-sm text-realtor-muted mt-1">Filter our featured properties on the interactive Providenciales & Caicos Cays map.</p>
+        </div>
+        <button onclick="navigateTo('map')" class="text-sm font-bold text-realtor-red hover:underline flex items-center gap-1 self-start sm:self-auto cursor-pointer">
+          Explore all on interactive map
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Horizontal Responsive Grid of Island/Neighborhood Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        
+        <!-- Tile 1: Grace Bay -->
+        <div onclick="filterByArea('Grace Bay')" class="group cursor-pointer rounded-xl border border-realtor-border bg-white overflow-hidden shadow-card hover:shadow-card-hover transition duration-200">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/0284c7/ffffff?text=Grace+Bay'" alt="Grace Bay" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-realtor-dark text-[11px] font-bold shadow-sm">3 Featured</span>
+            <h3 class="absolute bottom-2.5 left-3 text-white font-extrabold text-lg leading-tight">Grace Bay</h3>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-white">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-realtor-muted">Starting From</p>
+              <p class="text-base font-extrabold text-realtor-dark">$1,190,000</p>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-realtor-red group-hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tile 2: Long Bay Beach -->
+        <div onclick="filterByArea('Long Bay')" class="group cursor-pointer rounded-xl border border-realtor-border bg-white overflow-hidden shadow-card hover:shadow-card-hover transition duration-200">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/0d9488/ffffff?text=Long+Bay+Beach'" alt="Long Bay Beach" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-realtor-dark text-[11px] font-bold shadow-sm">2 Featured</span>
+            <h3 class="absolute bottom-2.5 left-3 text-white font-extrabold text-lg leading-tight">Long Bay Beach</h3>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-white">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-realtor-muted">Starting From</p>
+              <p class="text-base font-extrabold text-realtor-dark">$2,795,000</p>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-realtor-red group-hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tile 3: Leeward -->
+        <div onclick="filterByArea('Leeward')" class="group cursor-pointer rounded-xl border border-realtor-border bg-white overflow-hidden shadow-card hover:shadow-card-hover transition duration-200">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/0369a1/ffffff?text=Leeward'" alt="Leeward" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-realtor-dark text-[11px] font-bold shadow-sm">1 Featured</span>
+            <h3 class="absolute bottom-2.5 left-3 text-white font-extrabold text-lg leading-tight">Leeward</h3>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-white">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-realtor-muted">Canal & Dock</p>
+              <p class="text-base font-extrabold text-realtor-dark">$3,490,000</p>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-realtor-red group-hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tile 4: Chalk Sound -->
+        <div onclick="filterByArea('Chalk Sound')" class="group cursor-pointer rounded-xl border border-realtor-border bg-white overflow-hidden shadow-card hover:shadow-card-hover transition duration-200">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/0891b2/ffffff?text=Chalk+Sound'" alt="Chalk Sound" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-realtor-dark text-[11px] font-bold shadow-sm">1 Featured</span>
+            <h3 class="absolute bottom-2.5 left-3 text-white font-extrabold text-lg leading-tight">Chalk Sound</h3>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-white">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-realtor-muted">Lagoon Front</p>
+              <p class="text-base font-extrabold text-realtor-dark">$2,150,000</p>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-realtor-red group-hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Tile 5: Ambergris Cay & Out Islands -->
+        <div onclick="filterByArea('Ambergris Cay')" class="group cursor-pointer rounded-xl border border-realtor-border bg-white overflow-hidden shadow-card hover:shadow-card-hover transition duration-200">
+          <div class="relative h-36 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://placehold.co/600x400/059669/ffffff?text=Ambergris+Cay'" alt="Ambergris Cay" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-realtor-dark text-[11px] font-bold shadow-sm">1 Featured</span>
+            <h3 class="absolute bottom-2.5 left-3 text-white font-extrabold text-lg leading-tight">Ambergris Cay</h3>
+          </div>
+          <div class="p-3.5 flex items-center justify-between bg-white">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-realtor-muted">Private Island Lot</p>
+              <p class="text-base font-extrabold text-realtor-dark">$1,650,000</p>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-gray-100 group-hover:bg-realtor-red group-hover:text-white flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2D. TURKS & CAICOS MARKET SNAPSHOT & STAMP DUTY ADVANTAGE BANNER -->
+    <section id="market-trends-section" class="max-w-[1380px] mx-auto px-4 sm:px-6 py-10">
+      <div class="rounded-2xl bg-realtor-light border border-realtor-border p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-realtor-red">Turks & Caicos Market Intelligence</span>
+          <h3 class="text-2xl font-extrabold text-realtor-dark mt-1">Why Global Buyers Choose TCI Real Estate</h3>
+          <p class="text-sm text-realtor-muted mt-2 leading-relaxed">
+            Turks & Caicos operates on the US Dollar with British Common Law title security, zero annual property taxes, zero capital gains tax, and no restrictions on foreign ownership.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button onclick="openPropertyPage('tci-101', 'listing')" class="px-5 py-2.5 rounded-full bg-realtor-dark text-white text-sm font-bold hover:bg-black transition cursor-pointer">
+              Open Stamp Duty Calculator
+            </button>
+            <button onclick="navigateTo('map')" class="px-5 py-2.5 rounded-full bg-white border border-realtor-dark text-realtor-dark text-sm font-bold hover:bg-gray-100 transition cursor-pointer">
+              Browse Interactive Map
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl p-4 border border-realtor-border shadow-sm">
+            <p class="text-xs font-semibold text-realtor-muted">Annual Property Tax</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-realtor-dark mt-1">$0</p>
+            <p class="text-[11px] font-semibold text-emerald-600 mt-1">0% Recurring Tax</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-realtor-border shadow-sm">
+            <p class="text-xs font-semibold text-realtor-muted">Providenciales YoY</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-realtor-dark mt-1">+11.4%</p>
+            <p class="text-[11px] font-semibold text-emerald-600 mt-1">Median Villa Appreciation</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-realtor-border shadow-sm">
+            <p class="text-xs font-semibold text-realtor-muted">Avg. Days on Market</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-realtor-dark mt-1">64 Days</p>
+            <p class="text-[11px] font-semibold text-realtor-muted mt-1">Grace Bay & Leeward</p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-realtor-border shadow-sm">
+            <p class="text-xs font-semibold text-realtor-muted">Official Currency</p>
+            <p class="text-2xl sm:text-3xl font-extrabold text-realtor-dark mt-1">USD $</p>
+            <p class="text-[11px] font-semibold text-realtor-muted mt-1">No Foreign Restrictions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-realtor-border bg-white mt-8">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-realtor-muted">
+        <div>
+          <div class="font-extrabold text-base text-realtor-dark mb-1">
+            turksandcaicos<span class="text-realtor-red">listings</span>.com
+          </div>
+          <p>© 2026 Turks & Caicos Real Estate Portal. Curated 8-Property Showcase with Dual Landing & MLS Listing Architecture.</p>
+        </div>
+        <div class="flex flex-wrap gap-5 font-semibold text-realtor-dark">
+          <button onclick="navigateTo('hub')" class="hover:text-realtor-red cursor-pointer">All Properties</button>
+          <button onclick="navigateTo('rent')" class="hover:text-realtor-red cursor-pointer">Long-Term Rentals</button>
+          <button onclick="navigateTo('map')" class="hover:text-realtor-red cursor-pointer">Interactive Map</button>
+          <button onclick="navigateTo('faq')" class="hover:text-realtor-red cursor-pointer">Buyer & Seller FAQ</button>
+          <button onclick="openSavedDrawer()" class="hover:text-realtor-red cursor-pointer">Shortlist & Compare</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW B: SPLIT-SCREEN MAP SEARCH VIEW (Realtor.com 50/50 Signature UI) -->
+  <!-- ===================================================================== -->
+  <section id="map-view" class="hidden flex-col h-[calc(100vh-64px)] overflow-hidden bg-white">
+    
+    <!-- Sticky Horizontal Pill Filter Bar -->
+    <div class="bg-white border-b border-realtor-border px-4 py-2.5 flex items-center gap-2.5 overflow-x-auto no-scrollbar shrink-0 z-20">
+      
+      <!-- Search Input inside Filter Bar -->
+      <div class="relative flex items-center min-w-[200px] sm:min-w-[240px]">
+        <svg class="w-4 h-4 text-gray-400 absolute left-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+        <input 
+          id="map-search-input" 
+          type="text" 
+          oninput="applyMapFilters()"
+          placeholder="Villa name, area, or MLS#..." 
+          class="w-full pl-9 pr-3 py-1.5 rounded-full border border-gray-300 text-xs sm:text-sm font-medium focus:outline-none focus:border-realtor-dark"
+        />
+      </div>
+
+      <!-- Price Dropdown Pill -->
+      <select id="filter-price" onchange="applyMapFilters()" class="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:border-realtor-dark text-xs sm:text-sm font-semibold text-realtor-dark cursor-pointer focus:outline-none">
+        <option value="all">Price: Any</option>
+        <option value="under2m">Under $2M</option>
+        <option value="2mto5m">$2M – $5M</option>
+        <option value="over5m">$5M+</option>
+      </select>
+
+      <!-- Property Type Dropdown Pill -->
+      <select id="filter-type" onchange="applyMapFilters()" class="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:border-realtor-dark text-xs sm:text-sm font-semibold text-realtor-dark cursor-pointer focus:outline-none">
+        <option value="All">Type: All</option>
+        <option value="Villa">Villa</option>
+        <option value="Condo">Condo</option>
+        <option value="Land">Land</option>
+      </select>
+
+      <!-- Beds & Baths Pill -->
+      <select id="filter-beds" onchange="applyMapFilters()" class="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:border-realtor-dark text-xs sm:text-sm font-semibold text-realtor-dark cursor-pointer focus:outline-none">
+        <option value="0">Beds: Any</option>
+        <option value="2">2+ Beds</option>
+        <option value="3">3+ Beds</option>
+        <option value="4">4+ Beds</option>
+        <option value="5">5+ Beds</option>
+      </select>
+
+      <!-- Waterfront Toggle Pills -->
+      <button id="toggle-beachfront" onclick="toggleWaterfrontFilter('Beachfront')" class="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:border-realtor-dark text-xs sm:text-sm font-semibold text-realtor-dark transition whitespace-nowrap cursor-pointer">
+        🏖️ Beachfront
+      </button>
+      <button id="toggle-canal" onclick="toggleWaterfrontFilter('Canal Front')" class="px-3.5 py-1.5 rounded-full border border-gray-300 bg-white hover:border-realtor-dark text-xs sm:text-sm font-semibold text-realtor-dark transition whitespace-nowrap cursor-pointer">
+        🚤 Canal / Dock
+      </button>
+
+      <!-- Reset Filters -->
+      <button onclick="resetMapFilters()" class="px-3 py-1.5 rounded-full text-xs font-bold text-realtor-red hover:bg-red-50 transition whitespace-nowrap cursor-pointer">
+        Reset all
+      </button>
+
+      <!-- Sort Dropdown (Pushed Right) -->
+      <div class="ml-auto flex items-center gap-2 shrink-0">
+        <span class="hidden lg:inline text-xs font-semibold text-realtor-muted">Sort:</span>
+        <select id="filter-sort" onchange="applyMapFilters()" class="px-3 py-1.5 rounded-full border border-gray-300 bg-white text-xs sm:text-sm font-semibold text-realtor-dark cursor-pointer focus:outline-none">
+          <option value="newest">Featured Order</option>
+          <option value="price-desc">Price (High to Low)</option>
+          <option value="price-asc">Price (Low to High)</option>
+          <option value="sqft-desc">Largest Sq Ft</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 50/50 Split Container -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      
+      <!-- LEFT 50%: Scrollable 2-Column Property Cards Grid -->
+      <div class="w-full lg:w-1/2 h-1/2 lg:h-full overflow-y-auto p-4 sm:p-5 bg-white border-r border-realtor-border">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-realtor-dark">Turks & Caicos Map Explorer</h2>
+            <p class="text-xs sm:text-sm text-realtor-muted"><span id="map-results-count" class="font-bold text-realtor-dark">8</span> properties matching your criteria</p>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Map Sync Active
+          </span>
+        </div>
+
+        <!-- 2-Column Cards Grid -->
+        <div id="map-listings-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- RIGHT 50%: Interactive Turks & Caicos / Providenciales Map View -->
+      <div class="w-full lg:w-1/2 h-1/2 lg:h-full relative bg-[#CBE8F0] overflow-hidden select-none">
+        
+        <!-- Stylized High-Craft Vector Geography of Providenciales & Caicos Cays -->
+        <svg viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <defs>
+            <radialGradient id="graceBayReef" cx="55%" cy="28%" r="45%">
+              <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.65" />
+              <stop offset="60%" stop-color="#A5F3FC" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#CBE8F0" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="caicosBanks" cx="45%" cy="72%" r="50%">
+              <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.55" />
+              <stop offset="70%" stop-color="#99F6E4" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#CBE8F0" stop-opacity="0" />
+            </radialGradient>
+            <filter id="islandShadow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0E7490" flood-opacity="0.18" />
+            </filter>
+          </defs>
+
+          <!-- Ocean Base & Reef Glows -->
+          <rect width="900" height="700" fill="#BCE3EE" />
+          <circle cx="510" cy="190" r="320" fill="url(#graceBayReef)" />
+          <circle cx="420" cy="520" r="340" fill="url(#caicosBanks)" />
+
+          <!-- Barrier Reef Dashed Line -->
+          <path d="M 180 230 Q 380 120 620 145 T 840 110" fill="none" stroke="#0891B2" stroke-width="2" stroke-dasharray="6 6" opacity="0.45" />
+          <text x="480" y="122" fill="#0E7490" font-size="11" font-weight="700" letter-spacing="2" opacity="0.7">BARRIER REEF • ATLANTIC OCEAN</text>
+
+          <!-- Providenciales Main Island Landmass -->
+          <path 
+            d="M 110 380 
+               Q 135 310 210 295 
+               Q 270 285 320 250 
+               Q 390 205 495 198 
+               Q 595 192 665 215 
+               Q 705 235 690 270 
+               Q 655 295 615 315 
+               Q 575 350 520 385 
+               Q 455 415 390 405 
+               Q 345 435 285 445 
+               Q 225 440 195 405 
+               Q 145 425 110 380 Z" 
+            fill="#F4F1EA" 
+            stroke="#D6D3C9" 
+            stroke-width="2.5"
+            filter="url(#islandShadow)"
+          />
+
+          <!-- Chalk Sound Lagoon -->
+          <path d="M 215 385 Q 250 365 295 375 Q 320 395 290 415 Q 240 420 215 385 Z" fill="#67E8F9" stroke="#22D3EE" stroke-width="1.5" />
+
+          <!-- Leeward Canals & Mangrove Cays -->
+          <path d="M 715 195 Q 750 175 785 190 Q 795 220 760 235 Q 725 230 715 195 Z" fill="#F4F1EA" stroke="#D6D3C9" stroke-width="2" />
+          <path d="M 800 155 Q 845 130 885 150 Q 890 185 845 195 Q 805 185 800 155 Z" fill="#F4F1EA" stroke="#D6D3C9" stroke-width="2" />
+
+          <!-- Ambergris Cay Inset -->
+          <path d="M 670 535 Q 725 510 780 530 Q 795 565 745 585 Q 685 580 670 535 Z" fill="#F4F1EA" stroke="#D6D3C9" stroke-width="2" filter="url(#islandShadow)" />
+
+          <!-- Main Road Network -->
+          <path d="M 165 375 Q 290 340 430 285 T 665 235" fill="none" stroke="#E2DFD5" stroke-width="4" stroke-linecap="round" />
+          <path d="M 430 285 Q 495 325 555 345" fill="none" stroke="#E2DFD5" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Geographic Neighborhood Labels -->
+          <text x="455" y="232" fill="#475569" font-size="13" font-weight="800" letter-spacing="0.5">GRACE BAY</text>
+          <text x="530" y="348" fill="#475569" font-size="12" font-weight="800" letter-spacing="0.5">LONG BAY BEACH</text>
+          <text x="630" y="212" fill="#475569" font-size="11" font-weight="800" letter-spacing="0.5">LEEWARD</text>
+          <text x="345" y="268" fill="#475569" font-size="11" font-weight="800" letter-spacing="0.5">TURTLE COVE</text>
+          <text x="218" y="362" fill="#475569" font-size="11" font-weight="800" letter-spacing="0.5">CHALK SOUND</text>
+          <text x="415" y="388" fill="#475569" font-size="11" font-weight="800" letter-spacing="0.5">SOUTH BANK</text>
+          <text x="680" y="518" fill="#475569" font-size="10" font-weight="800">AMBERGRIS CAY</text>
+          <text x="290" y="545" fill="#0E7490" font-size="12" font-weight="700" letter-spacing="2" opacity="0.65">CAICOS BANKS</text>
+        </svg>
+
+        <!-- Dynamic Interactive Price Pins Container -->
+        <div id="map-pins-container" class="absolute inset-0"></div>
+
+        <!-- Map Top-Left Legend -->
+        <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-md rounded-xl shadow-md border border-realtor-border px-3.5 py-2 flex items-center gap-3 text-xs font-semibold text-realtor-dark">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-realtor-red"></span> Active Listing</span>
+          <span class="text-gray-300">|</span>
+          <span class="text-realtor-muted">Click any price pin to preview listing</span>
+        </div>
+
+        <!-- Floating Active Pin Preview Card -->
+        <div id="map-preview-card" class="hidden absolute bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-[390px] bg-white rounded-xl shadow-2xl border border-realtor-border overflow-hidden z-30 animate-view"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW C: DEDICATED PROPERTY LANDING PAGE (Campaign & Storytelling View)-->
+  <!-- ===================================================================== -->
+  <section id="property-landing-view" class="hidden bg-white animate-view">
+    <!-- Populated dynamically via JS for any of the 8 properties -->
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW D: DEDICATED PROPERTY LISTING PAGE (Full MLS Specs & Calculator) -->
+  <!-- ===================================================================== -->
+  <section id="property-listing-view" class="hidden bg-white animate-view">
+    <!-- Populated dynamically via JS for any of the 8 properties -->
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW E: DEDICATED LONG-TERM RENTALS CONCIERGE PAGE ("Rent")           -->
+  <!-- ===================================================================== -->
+  <section id="rent-view" class="hidden bg-realtor-light min-h-[calc(100vh-64px)] animate-view">
+    <!-- Top Context Strip -->
+    <div class="bg-white border-b border-realtor-border">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-semibold text-realtor-muted">
+          <button onclick="navigateTo('hub')" class="hover:text-realtor-dark cursor-pointer">Home</button>
+          <span>/</span>
+          <span class="text-realtor-dark font-bold">Long-Term Rental Search</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-realtor-red border border-red-200 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-realtor-red"></span>
+          Off-Market & Upcoming TCI Leases
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Layout matching Website Brand & Palette -->
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left 5 Columns: How Our Search Works + 4 Brand Checkmarks -->
+        <div class="lg:col-span-5 lg:pt-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-realtor-red">Turks & Caicos Leasing Concierge</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-realtor-dark tracking-tight mt-2 leading-tight">
+            How Our Search Works
+          </h1>
+          <p class="text-base text-realtor-muted mt-4 leading-relaxed">
+            Many of the best long-term homes in Turks & Caicos are leased before they ever hit the market. Our team knows what’s coming available and can match you quickly.
+          </p>
+
+          <!-- 4 Brand Red Checkmark Bullets -->
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-center gap-3.5 text-sm sm:text-[15px] font-semibold text-realtor-dark">
+              <span class="w-6 h-6 rounded-full bg-red-50 border border-red-200 text-realtor-red flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>Access to off-market and soon-available homes</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-sm sm:text-[15px] font-semibold text-realtor-dark">
+              <span class="w-6 h-6 rounded-full bg-red-50 border border-red-200 text-realtor-red flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>Shortlist curated by a local relocation specialist</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-sm sm:text-[15px] font-semibold text-realtor-dark">
+              <span class="w-6 h-6 rounded-full bg-red-50 border border-red-200 text-realtor-red flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>Virtual or in-person tours arranged for you</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-sm sm:text-[15px] font-semibold text-realtor-dark">
+              <span class="w-6 h-6 rounded-full bg-red-50 border border-red-200 text-realtor-red flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span>No fee to tenants for our search service</span>
+            </li>
+          </ul>
+
+          <!-- Brand Trust Card -->
+          <div class="mt-10 p-5 rounded-2xl bg-white border border-realtor-border shadow-card">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-realtor-muted">Relocating or Extending Your Stay?</p>
+            <p class="text-sm text-realtor-dark font-semibold mt-1">
+              Tell us your preferred island, neighborhood (Grace Bay, Leeward, Long Bay, Turtle Cove), move-in date, and must-haves—we’ll reply within 24 hours with matching options.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 7 Columns: Clean White Rounded Form Card -->
+        <div class="lg:col-span-7">
+          <div id="rent-form-card" class="bg-white rounded-3xl border border-realtor-border p-6 sm:p-9 shadow-card">
+            <form id="rental-inquiry-form" onsubmit="submitRentalRequest(event)" class="space-y-5">
+              
+              <!-- Row 1: Full Name & Email -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Full Name</label>
+                  <input type="text" name="fullName" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-medium text-realtor-dark placeholder-gray-400 focus:outline-none focus:border-realtor-dark transition" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Email</label>
+                  <input type="email" name="email" required placeholder="you@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-medium text-realtor-dark placeholder-gray-400 focus:outline-none focus:border-realtor-dark transition" />
+                </div>
+              </div>
+
+              <!-- Row 2: Phone / WhatsApp & Preferred Island / Area -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Phone / WhatsApp</label>
+                  <input type="tel" name="phone" placeholder="+1 649 ..." class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-medium text-realtor-dark placeholder-gray-400 focus:outline-none focus:border-realtor-dark transition" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Preferred Island / Area</label>
+                  <select name="island" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                    <option value="Providenciales (Any Area)">Providenciales (Any Area)</option>
+                    <option value="Providenciales — Grace Bay">Providenciales — Grace Bay</option>
+                    <option value="Providenciales — Leeward">Providenciales — Leeward</option>
+                    <option value="Providenciales — Long Bay">Providenciales — Long Bay</option>
+                    <option value="Providenciales — Turtle Cove / Bight">Providenciales — Turtle Cove / Bight</option>
+                    <option value="Providenciales — Chalk Sound / Silly Creek">Providenciales — Chalk Sound / Silly Creek</option>
+                    <option value="Grand Turk">Grand Turk</option>
+                    <option value="North & Middle Caicos">North & Middle Caicos</option>
+                    <option value="South Caicos">South Caicos</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 3: Property Type & Bedrooms -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Property Type</label>
+                  <select name="propertyType" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                    <option value="Any">Any</option>
+                    <option value="Condo / Apartment">Condo / Apartment</option>
+                    <option value="Single-Family Home / Villa">Single-Family Home / Villa</option>
+                    <option value="Townhouse">Townhouse</option>
+                    <option value="Guest Cottage / Studio">Guest Cottage / Studio</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Bedrooms</label>
+                  <select name="bedrooms" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                    <option value="Studio / 1">Studio / 1</option>
+                    <option value="2" selected>2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5+">5+</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 4: Monthly Budget (USD) & Desired Move-In -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Monthly Budget (USD)</label>
+                  <select name="budget" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                    <option value="Under $3,500">Under $3,500</option>
+                    <option value="$3,500 – $6,000" selected>$3,500 – $6,000</option>
+                    <option value="$6,000 – $10,000">$6,000 – $10,000</option>
+                    <option value="$10,000 – $18,000">$10,000 – $18,000</option>
+                    <option value="$18,000+">$18,000+</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Desired Move-In</label>
+                  <input type="date" name="moveIn" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition" />
+                </div>
+              </div>
+
+              <!-- Row 5: Lease Length & Furnished -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Lease Length</label>
+                  <select name="leaseLength" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                    <option value="6 months">6 months</option>
+                    <option value="12 months" selected>12 months</option>
+                    <option value="12–24 months">12–24 months</option>
+                    <option value="Flexible / Seasonal">Flexible / Seasonal</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Furnished</label>
+                  <select name="furnished" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                    <option value="Either" selected>Either</option>
+                    <option value="Fully Furnished">Fully Furnished</option>
+                    <option value="Unfurnished">Unfurnished</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Row 6: Pets (Full Width) -->
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Pets</label>
+                <select name="pets" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none focus:border-realtor-dark transition cursor-pointer">
+                  <option value="No pets" selected>No pets</option>
+                  <option value="Small dog / cat">Small dog / cat</option>
+                  <option value="Large dog">Large dog</option>
+                  <option value="Multiple pets">Multiple pets</option>
+                </select>
+              </div>
+
+              <!-- Row 7: Anything Else? -->
+              <div>
+                <label class="block text-[11px] font-extrabold uppercase tracking-wider text-realtor-muted mb-1.5">Anything Else?</label>
+                <textarea name="notes" rows="3" placeholder="Work location, schools, must-haves like a pool or generator..." class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-medium text-realtor-dark placeholder-gray-400 focus:outline-none focus:border-realtor-dark transition"></textarea>
+              </div>
+
+              <!-- Submit CTA Button in Brand Red -->
+              <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-sm transition cursor-pointer">
+                Find My Rental
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Unified Brand Footer -->
+    <footer class="border-t border-realtor-border bg-white mt-6">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-realtor-muted">
+        <div class="font-extrabold text-base text-realtor-dark">
+          turksandcaicos<span class="text-realtor-red">listings</span>.com
+        </div>
+        <div class="flex flex-wrap gap-5 font-semibold text-realtor-dark">
+          <button onclick="navigateTo('hub')" class="hover:text-realtor-red cursor-pointer">All Properties</button>
+          <button onclick="navigateTo('rent')" class="hover:text-realtor-red cursor-pointer">Long-Term Rentals</button>
+          <button onclick="navigateTo('map')" class="hover:text-realtor-red cursor-pointer">Interactive Map</button>
+          <button onclick="navigateTo('faq')" class="hover:text-realtor-red cursor-pointer">Buyer & Seller FAQ</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW F: DEDICATED TURKS & CAICOS REAL ESTATE FAQ PAGE                 -->
+  <!-- ===================================================================== -->
+  <section id="faq-view" class="hidden bg-realtor-light min-h-[calc(100vh-64px)] animate-view">
+    <!-- Top Breadcrumb & Context Bar -->
+    <div class="bg-white border-b border-realtor-border">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-semibold text-realtor-muted">
+          <button onclick="navigateTo('hub')" class="hover:text-realtor-dark cursor-pointer">Home</button>
+          <span>/</span>
+          <span class="text-realtor-dark font-bold">Turks & Caicos Real Estate FAQ</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-realtor-red border border-red-200 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-realtor-red"></span>
+          Buyer, Seller & Investor Knowledge Base
+        </span>
+      </div>
+    </div>
+
+    <!-- Hero Header & Live Question Filter -->
+    <div class="bg-white border-b border-realtor-border">
+      <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div class="max-w-3xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-realtor-red">Clarity on TCI Real Estate</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-realtor-dark tracking-tight mt-2 leading-tight">
+            Frequently Asked Questions
+          </h1>
+          <p class="text-sm sm:text-base text-realtor-muted mt-3 leading-relaxed">
+            Straightforward answers on foreign ownership, Stamp Duty closing costs, rental yields, island neighborhoods, building regulations, and residency in the Turks & Caicos Islands.
+          </p>
+        </div>
+
+        <!-- Search Input + Category Filter Pills -->
+        <div class="mt-7 flex flex-col md:flex-row items-stretch md:items-center gap-3">
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+            </svg>
+            <input 
+              id="faq-search-input" 
+              type="text" 
+              oninput="renderFaqList()" 
+              placeholder="Search questions (e.g. Stamp Duty, mortgage, residency, yields)..." 
+              class="w-full pl-10 pr-4 py-2.5 rounded-full border border-gray-300 text-xs sm:text-sm font-medium text-realtor-dark placeholder-gray-400 focus:outline-none focus:border-realtor-dark"
+            />
+          </div>
+          <div id="faq-category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main FAQ Accordion + Sticky Advisory Card -->
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-10 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left 8 Columns: Categorized Accordion Questions -->
+        <div id="faq-accordion-container" class="lg:col-span-8 space-y-8">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Right 4 Columns: Sticky Advisory & Quick Links Card -->
+        <div class="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+          <div class="bg-white rounded-2xl border border-realtor-border p-6 shadow-card">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-realtor-red">1-on-1 Advisory</span>
+            <h3 class="text-lg font-extrabold text-realtor-dark mt-1">Have a Specific Question?</h3>
+            <p class="text-xs sm:text-sm text-realtor-muted mt-2 leading-relaxed">
+              Every purchase, pre-construction contract, and rental strategy in Turks & Caicos has unique nuances. Reach out directly for tailored guidance.
+            </p>
+            <form onsubmit="submitFaqQuestion(event)" class="mt-4 space-y-3">
+              <input type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+              <input type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+              <textarea rows="3" required placeholder="Ask about Stamp Duty, financing, rental yields, or one of our 8 featured properties..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-realtor-dark focus:outline-none focus:border-realtor-dark"></textarea>
+              <button type="submit" class="w-full py-3 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
+                Ask Our TCI Specialist
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-realtor-border p-5 shadow-card">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-realtor-muted">Interactive Buyer Tools</p>
+            <div class="mt-3 space-y-2.5">
+              <button onclick="openPropertyPage('tci-101', 'listing')" class="w-full text-left p-3 rounded-xl bg-realtor-light hover:bg-gray-100 border border-realtor-border transition flex items-center justify-between cursor-pointer">
+                <div>
+                  <p class="text-xs font-extrabold text-realtor-dark">TCI Stamp Duty Calculator</p>
+                  <p class="text-[11px] text-realtor-muted">Estimate closing costs by island district</p>
+                </div>
+                <span class="text-realtor-red font-bold text-sm">→</span>
+              </button>
+              <button onclick="navigateTo('rent')" class="w-full text-left p-3 rounded-xl bg-realtor-light hover:bg-gray-100 border border-realtor-border transition flex items-center justify-between cursor-pointer">
+                <div>
+                  <p class="text-xs font-extrabold text-realtor-dark">Long-Term Rental Concierge</p>
+                  <p class="text-[11px] text-realtor-muted">Submit your lease criteria for off-market matches</p>
+                </div>
+                <span class="text-realtor-red font-bold text-sm">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Unified Brand Footer -->
+    <footer class="border-t border-realtor-border bg-white mt-6">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-realtor-muted">
+        <div class="font-extrabold text-base text-realtor-dark">
+          turksandcaicos<span class="text-realtor-red">listings</span>.com
+        </div>
+        <div class="flex flex-wrap gap-5 font-semibold text-realtor-dark">
+          <button onclick="navigateTo('hub')" class="hover:text-realtor-red cursor-pointer">All Properties</button>
+          <button onclick="navigateTo('rent')" class="hover:text-realtor-red cursor-pointer">Long-Term Rentals</button>
+          <button onclick="navigateTo('map')" class="hover:text-realtor-red cursor-pointer">Interactive Map</button>
+          <button onclick="navigateTo('faq')" class="hover:text-realtor-red cursor-pointer">FAQ</button>
+        </div>
+      </div>
+    </footer>
+  </section>
+  <!-- 4. SAVED SHORTLIST & SIDE-BY-SIDE COMPARISON DRAWER                   -->
+  <!-- ===================================================================== -->
+  <div id="saved-drawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+    <div class="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col animate-view">
+      <div class="p-5 border-b border-realtor-border flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-realtor-dark">Saved Shortlist & Side-by-Side Comparison</h3>
+          <p class="text-xs text-realtor-muted">Compare your saved Turks & Caicos properties across price, specs, and location</p>
+        </div>
+        <button onclick="closeSavedDrawer()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="saved-drawer-content" class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & 8-PROPERTY DUAL-VIEW ARCHITECTURE      -->
+  <!-- ===================================================================== -->
+  <script>
+    // Complete 8-Property Dataset with BOTH Editorial Landing Copy AND Analytical MLS Listing Specs
+    const properties = [
+      {
+        id: 'tci-101',
+        slug: 'villa-azurea-grace-bay',
+        index: 1,
+        mls: 'MLS# 2601492',
+        title: 'Villa Azurea on Grace Bay',
+        tagline: '110 Feet of Powder-White Frontage on the World’s #1 Beach',
+        heroEyebrow: 'ARCHITECTURAL BEACHFRONT ESTATE • GRACE BAY',
+        editorialStory: 'Designed for effortless indoor-outdoor living along the calm, crystalline waters of Grace Bay, Villa Azurea pairs warm limestone textures with 14-foot vanishing glass walls. Wake to uninterrupted turquoise horizons, step directly from your private coral-stone terrace onto soft white sand, and host sunset gatherings beside a 65-foot saltwater infinity pool.',
+        highlights: [
+          { title: '110 Ft Private Beach Frontage', desc: 'Direct barefoot access to the protected coral reef and calm turquoise waters of central Grace Bay.' },
+          { title: 'Indoor-Outdoor Pavilion Living', desc: 'Motorized floor-to-ceiling pocket doors unite the great room, chef’s Miele kitchen, and sunken fire lounge.' },
+          { title: 'Turnkey Rental & Tax Advantage', desc: 'Projected $480K+ gross annual luxury charter revenue with 0% TCI annual property or capital gains tax.' }
+        ],
+        price: 6450000,
+        priceShort: '$6.45M',
+        statusBadge: 'New • Beachfront',
+        badgeType: 'new',
+        propertyType: 'Villa',
+        waterfront: 'Beachfront',
+        beds: 5,
+        baths: 5.5,
+        sqft: 5200,
+        lot: '0.65 acre lot',
+        address: '142 Grace Bay Rd, Providenciales, TKCA 1ZZ',
+        area: 'Grace Bay',
+        brokerage: 'Turks & Caicos Sotheby’s International Realty',
+        yearBuilt: 2024,
+        hoaMonthly: 0,
+        estRentalAnnual: '$485,000 / yr',
+        pinX: 48,
+        pinY: 31,
+        images: [
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Commanding 110 feet of powder-white frontage along world-renowned Grace Bay Beach, Villa Azurea blends contemporary Caribbean architecture with seamless indoor-outdoor living. Features an infinity-edge saltwater lap pool, sunken fire lounge, chef’s Miele kitchen, and private boardwalk directly onto the turquoise reef.'
+      },
+      {
+        id: 'tci-102',
+        slug: 'the-dunes-penthouse-grace-bay',
+        index: 2,
+        mls: 'MLS# 2601388',
+        title: 'The Dunes Sky Penthouse',
+        tagline: 'Elevated Oceanfront Living with Five-Star Resort Concierge',
+        heroEyebrow: 'SKY PENTHOUSE RESIDENCE • GRACE BAY',
+        editorialStory: 'Crowning the premier oceanfront enclave of Grace Bay, The Dunes Sky Penthouse delivers sweeping 180-degree Atlantic panoramas from a 65-foot wraparound limestone terrace. Enjoy effortless lock-and-leave ownership backed by dedicated butler service, private beach cabanas, and an on-site world-class spa.',
+        highlights: [
+          { title: '65-Foot Wraparound Sky Terrace', desc: 'Unobstructed sunrise-to-sunset ocean views with outdoor summer kitchen and plunge spa.' },
+          { title: 'Effortless Lock-and-Leave Service', desc: '24/7 security, valet, housekeeping, and full resort management program when you are away.' },
+          { title: 'Private Elevator Foyer', desc: 'Keyed high-speed elevator opens directly into a sunlit 3,480 sq ft coastal-modern sanctuary.' }
+        ],
+        price: 4295000,
+        priceShort: '$4.30M',
+        statusBadge: 'Sky Penthouse',
+        badgeType: 'highlight',
+        propertyType: 'Condo',
+        waterfront: 'Beachfront',
+        beds: 3,
+        baths: 3.5,
+        sqft: 3480,
+        lot: 'Oceanfront Penthouse',
+        address: '88 Grace Bay Blvd, Unit PH-4, Providenciales, TKCA 1ZZ',
+        area: 'Grace Bay',
+        brokerage: 'Regency Christie’s International Real Estate',
+        yearBuilt: 2023,
+        hoaMonthly: 2450,
+        estRentalAnnual: '$310,000 / yr',
+        pinX: 55,
+        pinY: 30,
+        images: [
+          'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Panoramic 180-degree Atlantic Ocean views from an expansive 65-foot wraparound terrace. Enjoy full five-star resort concierge services, private beach cabanas, spa access, and strong short-term luxury rental yields.'
+      },
+      {
+        id: 'tci-103',
+        slug: 'kitewind-estate-long-bay',
+        index: 3,
+        mls: 'MLS# 2601204',
+        title: 'Kitewind Estate on Long Bay',
+        tagline: 'A Gated 6-Bedroom Beachfront Compound on Tranquil Trade-Wind Waters',
+        heroEyebrow: 'PRIVATE BEACHFRONT COMPOUND • LONG BAY BEACH',
+        editorialStory: 'Set along three miles of waist-deep, shimmering turquoise water on Long Bay Beach, Kitewind Estate is a private sanctuary designed for multi-generational retreats and water-sports enthusiasts. Launch directly from your manicured beachfront lawn, unwind in the detached 2-bedroom guest house, or toast the evening from the rooftop sunset deck.',
+        highlights: [
+          { title: '0.82-Acre Gated Compound', desc: 'Includes a 4-bedroom main beachfront residence plus a detached 2-bedroom guest villa.' },
+          { title: 'Waist-Deep Turquoise Lagoon', desc: 'Soft sandy bottom ideal for swimming, paddleboarding, and world-renowned kiteboarding.' },
+          { title: 'Rooftop Sunset Lounge', desc: '360-degree Caicos Banks views with wet bar, daybeds, and outdoor cinema projection.' }
+        ],
+        price: 5850000,
+        priceShort: '$5.85M',
+        statusBadge: 'Price Reduced',
+        badgeType: 'reduced',
+        propertyType: 'Villa',
+        waterfront: 'Beachfront',
+        beds: 6,
+        baths: 6.5,
+        sqft: 6150,
+        lot: '0.82 acre lot',
+        address: '310 Long Bay Hills Rd, Providenciales, TKCA 1ZZ',
+        area: 'Long Bay',
+        brokerage: 'Coldwell Banker Real Estate Turks & Caicos',
+        yearBuilt: 2022,
+        hoaMonthly: 0,
+        estRentalAnnual: '$440,000 / yr',
+        pinX: 61,
+        pinY: 47,
+        images: [
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Situated on the shallow, crystal-clear waters of Long Bay Beach, this gated 6-bedroom beachfront compound includes a detached 2-bedroom guest pavilion, rooftop sunset deck, outdoor summer kitchen, and dedicated kiteboarding gear launch studio.'
+      },
+      {
+        id: 'tci-104',
+        slug: 'leeward-canal-yachtsman-villa',
+        index: 4,
+        mls: 'MLS# 2601175',
+        title: 'Leeward Canal Yachtsman Residence',
+        tagline: '115 Feet of Deep-Water Canal Frontage & Private 90-Foot Yacht Dock',
+        heroEyebrow: 'GATED YACHTING ENCLAVE • LEEWARD',
+        editorialStory: 'Positioned inside Providenciales’ premier gated canal community, this bespoke residence was engineered around life on the water. Step aboard your sportfisher or motor yacht from a brand-new 90-foot composite dock with shore power, and reach the open ocean channel and uninhabited Caicos Cays in under three minutes.',
+        highlights: [
+          { title: '90-Foot Deep-Water Dock', desc: 'Equipped with 50/100-amp shore power, fresh water pedestal, and 8-foot draft at low tide.' },
+          { title: '3 Minutes to Open Ocean', desc: 'No fixed bridges—immediate cruising access to Grace Bay, Iguana Island, and Pine Cay.' },
+          { title: '24/7 Gated Leeward Security', desc: 'Minutes from Blue Haven Marina, Royal Turks & Caicos Golf Club, and Grace Bay dining.' }
+        ],
+        price: 3490000,
+        priceShort: '$3.49M',
+        statusBadge: '90ft Boat Dock',
+        badgeType: 'highlight',
+        propertyType: 'Villa',
+        waterfront: 'Canal Front',
+        beds: 4,
+        baths: 4.5,
+        sqft: 4100,
+        lot: '0.48 acre lot',
+        address: '24 Tranquility Lane, Leeward, Providenciales, TKCA 1ZZ',
+        area: 'Leeward',
+        brokerage: 'Turks & Caicos Property Ltd.',
+        yearBuilt: 2021,
+        hoaMonthly: 320,
+        estRentalAnnual: '$265,000 / yr',
+        pinX: 72,
+        pinY: 32,
+        images: [
+          'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Boater’s dream in gated Leeward featuring 115 feet of deep-water canal frontage with a newly built composite 90-foot dock, shore power, and 3-minute direct access to the Caicos Cays and Grace Bay barrier reef.'
+      },
+      {
+        id: 'tci-105',
+        slug: 'south-bank-marina-boathouse',
+        index: 5,
+        mls: 'MLS# 2601510',
+        title: 'South Bank Marina Boathouse Villa',
+        tagline: 'Modern Waterfront Architecture with Private Boat Slip at Your Doorstep',
+        heroEyebrow: 'RESORT MARINA RESIDENCE • SOUTH BANK',
+        editorialStory: 'Blending residential privacy with full-service resort amenities, the South Bank Marina Boathouse places your vessel at the edge of your private waterfront terrace. Enjoy protected swimming lagoons, a signature over-water restaurant, spa, and seamless rental management.',
+        highlights: [
+          { title: 'Private Marina Slip Included', desc: 'Moor up to a 45-foot vessel directly outside your waterside plunge pool terrace.' },
+          { title: 'Protected Swimming Lagoon', desc: 'Walk to South Bank’s sheltered white-sand peninsula, fitness club, and waterfront dining.' },
+          { title: '2026 Modern Specification', desc: 'Hurricane-rated glazing, solar-ready roof, and optional B&B Italia turnkey furnishings.' }
+        ],
+        price: 2795000,
+        priceShort: '$2.80M',
+        statusBadge: 'New Construction',
+        badgeType: 'new',
+        propertyType: 'Villa',
+        waterfront: 'Canal Front',
+        beds: 3,
+        baths: 3.5,
+        sqft: 2950,
+        lot: '0.28 acre lot',
+        address: '19 South Bank Marina Dr, Long Bay, TKCA 1ZZ',
+        area: 'Long Bay',
+        brokerage: 'South Bank Luxury Sales',
+        yearBuilt: 2026,
+        hoaMonthly: 1150,
+        estRentalAnnual: '$235,000 / yr',
+        pinX: 50,
+        pinY: 54,
+        images: [
+          'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Architect-designed waterfront Boathouse at South Bank with private boat slip right outside your terrace, lagoon swimming beach access, full marina concierge, and turnkey furniture package option.'
+      },
+      {
+        id: 'tci-106',
+        slug: 'chalk-sound-turquoise-point',
+        index: 6,
+        mls: 'MLS# 2600994',
+        title: 'Chalk Sound Turquoise Point Villa',
+        tagline: 'Suspended Above the Surreal Electric-Blue Waters of Chalk Sound National Park',
+        heroEyebrow: 'LAGOON WATERFRONT VILLA • CHALK SOUND',
+        editorialStory: 'Famous for its luminous, glowing turquoise hue dotted with hundreds of tiny limestone cays, Chalk Sound offers unmatched serenity. Turquoise Point Villa is sculpted into a private ironshore peninsula with kayak launch steps, sunset infinity edge, and a proven track record as a high-performing luxury vacation rental.',
+        highlights: [
+          { title: 'Protected National Park Views', desc: 'No motorized boat traffic allowed in Chalk Sound—only pure calm, kayaks, and paddleboards.' },
+          { title: 'Proven $195K/Yr Rental Income', desc: 'Turnkey Superhost & luxury villa history with repeat winter bookings already secured.' },
+          { title: '5 Minutes to Taylor Bay Beach', desc: 'Moments from the secluded powder-sand coves of Taylor Bay and Sapodilla Bay.' }
+        ],
+        price: 2150000,
+        priceShort: '$2.15M',
+        statusBadge: 'New • Lagoon Front',
+        badgeType: 'new',
+        propertyType: 'Villa',
+        waterfront: 'Beachfront',
+        beds: 3,
+        baths: 3,
+        sqft: 2680,
+        lot: '0.42 acre lot',
+        address: '405 Chalk Sound Dr, Providenciales, TKCA 1ZZ',
+        area: 'Chalk Sound',
+        brokerage: 'Engel & Völkers Turks & Caicos',
+        yearBuilt: 2020,
+        hoaMonthly: 0,
+        estRentalAnnual: '$195,000 / yr',
+        pinX: 29,
+        pinY: 55,
+        images: [
+          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Perched directly above the surreal neon-turquoise waters of Chalk Sound National Park, offering private kayak & paddleboard water entry, sunset infinity pool, and proven $195K/yr vacation rental history.'
+      },
+      {
+        id: 'tci-107',
+        slug: 'turtle-cove-marina-suite',
+        index: 7,
+        mls: 'MLS# 2600841',
+        title: 'Turtle Cove Marina Oceanview Suite',
+        tagline: 'Walkable Marina Living Steps from Smith’s Reef Snorkeling & Dining',
+        heroEyebrow: 'TURNKEY ISLAND PIED-À-TERRE • TURTLE COVE',
+        editorialStory: 'The ultimate entry point into Turks & Caicos ownership. Overlooking the yachts of Turtle Cove Marina and the western stretch of Grace Bay, this bright corner 2-bedroom suite puts five waterfront restaurants, dive charters, and the vibrant coral gardens of Smith’s Reef right outside your door.',
+        highlights: [
+          { title: 'Walk to Smith’s Reef & Dining', desc: 'No car needed—stroll to Mango Reef, Sharkbite, Baci Ristorante, and beach snorkeling.' },
+          { title: 'Low Monthly Carrying Costs', desc: 'Just $780/mo strata fee including building insurance, pool maintenance, and grounds.' },
+          { title: 'High-Occupancy Flex Rental', desc: 'Ideal personal Caribbean getaway that easily covers carrying costs via short-term stays.' }
+        ],
+        price: 1190000,
+        priceShort: '$1.19M',
+        statusBadge: 'Turnkey Value',
+        badgeType: 'highlight',
+        propertyType: 'Condo',
+        waterfront: 'Canal Front',
+        beds: 2,
+        baths: 2,
+        sqft: 1640,
+        lot: 'Marina Condo',
+        address: '12 Marina Rd, Turtle Cove, Providenciales, TKCA 1ZZ',
+        area: 'Grace Bay',
+        brokerage: 'RE/MAX Real Estate Group TCI',
+        yearBuilt: 2019,
+        hoaMonthly: 780,
+        estRentalAnnual: '$112,000 / yr',
+        pinX: 39,
+        pinY: 37,
+        images: [
+          'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Walk to Smith’s Reef snorkeling and five waterfront restaurants at Turtle Cove Marina. Spacious corner 2-bedroom residence with oversized screened veranda, resort pool, and low ownership carrying costs.'
+      },
+      {
+        id: 'tci-108',
+        slug: 'ambergris-cay-oceanfront-acreage',
+        index: 8,
+        mls: 'MLS# 2601533',
+        title: 'Ambergris Cay Private Island Acreage',
+        tagline: '1.35 Acres of Elevated Oceanfront Land on a Private-Airstrip Island',
+        heroEyebrow: 'PRIVATE ISLAND HOMESITE • AMBERGRIS CAY',
+        editorialStory: 'Arrive directly via private jet on Ambergris Cay’s 5,700-foot paved international runway and build your custom legacy estate on Lot 48 Columbus Ridge. Commanding 145 feet of dramatic oceanfront elevation overlooking the Caicos Banks, ownership includes full access to private island club dining, bonefishing guides, and spa amenities.',
+        highlights: [
+          { title: '5,700-Ft Private Jet Runway', desc: 'Fly direct to Ambergris Cay with on-island customs clearance and private golf-cart transport.' },
+          { title: '145 Ft Elevated Ocean Frontage', desc: '35-foot ridge elevation guarantees dramatic panoramic turquoise views and cooling breezes.' },
+          { title: 'Ready-to-Build Infrastructure', desc: 'Underground power, fiber internet, and desalinated water stubbed directly to the lot line.' }
+        ],
+        price: 1650000,
+        priceShort: '$1.65M',
+        statusBadge: 'Oceanfront Land',
+        badgeType: 'new',
+        propertyType: 'Land',
+        waterfront: 'Beachfront',
+        beds: 0,
+        baths: 0,
+        sqft: 0,
+        lot: '1.35 acre lot',
+        address: 'Lot 48 Columbus Ridge, Ambergris Cay, TKCA 1ZZ',
+        area: 'Ambergris Cay',
+        brokerage: 'Turks & Caicos Sotheby’s International Realty',
+        yearBuilt: null,
+        hoaMonthly: 950,
+        estRentalAnnual: 'Custom Build Opportunity',
+        pinX: 80,
+        pinY: 78,
+        images: [
+          'https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1400&q=85',
+          'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80'
+        ],
+        description: 'Elevated 1.35-acre oceanfront homesite on private-airstrip Ambergris Cay featuring 145 feet of dramatic turquoise bluff & cove frontage, underground utilities at lot line, and full private island club privileges.'
+      }
+    ];
+
+    // Application State
+    let savedIds = new Set(['tci-101', 'tci-104']);
+    let currentRoute = { view: 'hub', propertyId: null }; // view: 'hub' | 'map' | 'landing' | 'listing' | 'rent' | 'faq'
+    let homeGridFilter = 'All';
+    let activeHeroTab = 'Buy';
+    let activeWaterfrontFilter = null;
+    let activeMapPinId = null;
+    let activeFaqCategory = 'All';
+
+    // Comprehensive Turks & Caicos Real Estate FAQ Dataset (Rewritten & Branded for turksandcaicoslistings.com)
+    const faqCategories = [
+      'All',
+      'First-Time International Buyers',
+      'Buying Process & Taxes',
+      'Investment, Yields & Returns',
+      'Areas & Neighbourhoods',
+      'Living in Turks & Caicos',
+      'Building & Outer Islands',
+      'Selling & Representation'
+    ];
+
+    const faqItems = [
+      // First-Time International Buyers
+      {
+        category: 'First-Time International Buyers',
+        q: 'Can foreigners buy property in the Turks & Caicos Islands?',
+        a: 'Yes. There are zero restrictions on foreign ownership in Turks & Caicos. International buyers hold the exact same Crown-backed freehold title rights as local citizens, with no requirement to form a local corporation or obtain a special alien landholding license.'
+      },
+      {
+        category: 'First-Time International Buyers',
+        q: 'Is Turks & Caicos a British Overseas Territory, and what does that mean for buyers?',
+        a: 'Yes. Turks & Caicos is a self-governing British Overseas Territory operating under English Common Law with a Torrens-style Land Registry system. Every property title is registered and guaranteed by the Crown, providing exceptional legal security and transparency.'
+      },
+      {
+        category: 'First-Time International Buyers',
+        q: 'Do I need to be on the island to purchase a property?',
+        a: 'No. Many international clients complete their entire acquisition remotely. Through live video walkthroughs, digital execution, and notarized/apostilled closing documents coordinated by your TCI real estate attorney, you can close smoothly from anywhere in the world.'
+      },
+      {
+        category: 'First-Time International Buyers',
+        q: 'What property types and budgets are typical in Turks & Caicos?',
+        a: 'Options span beachfront resort condominiums (typically starting around $900K–$1.5M), canal-front yachtsman homes with private boat docks ($2.5M–$5M+), luxury beachfront villas ($4M–$15M+), and vacant oceanfront or ridge homesites ($500K–$3M+).'
+      },
+      {
+        category: 'First-Time International Buyers',
+        q: 'Can I purchase TCI property through a company or trust?',
+        a: 'Yes. Buyers may acquire property in their personal name, a TCI-incorporated company, or an approved estate planning trust. Your TCI attorney will advise on the optimal holding structure prior to executing the Purchase & Sale Agreement.'
+      },
+      // Buying Process & Taxes
+      {
+        category: 'Buying Process & Taxes',
+        q: 'What is the Stamp Duty in Turks & Caicos?',
+        a: 'Stamp Duty is a one-time government transfer tax paid by the buyer at closing based on the purchase price and island location. In Providenciales and West Caicos, the rate is 10% on purchases over $500,000 (8% on Grand Turk/South Caicos and 6.5% on North & Middle Caicos). Use the interactive calculator on any of our listing pages to model exact numbers.'
+      },
+      {
+        category: 'Buying Process & Taxes',
+        q: 'Are there annual property taxes or capital gains taxes in TCI?',
+        a: 'No. Turks & Caicos levies zero annual property taxes, zero capital gains tax, zero income tax, and zero inheritance tax—making ongoing holding costs significantly lower than comparable Caribbean and North American resort destinations.'
+      },
+      {
+        category: 'Buying Process & Taxes',
+        q: 'How much should I budget in total closing costs?',
+        a: 'In addition to the one-time Stamp Duty (6.5% to 10% depending on the island), buyers typically budget approximately 1% to 1.5% for local legal fees, Land Registry recording fees, and standard due diligence searches.'
+      },
+      {
+        category: 'Buying Process & Taxes',
+        q: 'What is the typical buying timeline and due diligence process?',
+        a: 'A standard resale transaction takes 30 to 60 days from accepted offer to completion. Once an offer is accepted, a 10% deposit is held in escrow with a licensed TCI law firm while your attorney verifies clear Land Registry title, strata standing, boundaries, and KYC compliance.'
+      },
+      {
+        category: 'Buying Process & Taxes',
+        q: 'Can foreign buyers obtain a mortgage in Turks & Caicos?',
+        a: 'Yes, though most TCI transactions are cash purchases. Local banks (such as CIBC FirstCaribbean, Scotiabank, and RBC) and private Caribbean lenders typically offer financing up to 50%–65% loan-to-value for qualified international borrowers.'
+      },
+      {
+        category: 'Buying Process & Taxes',
+        q: 'Do I need a Turks & Caicos attorney, and what KYC documents are required?',
+        a: 'Yes, a licensed local TCI attorney handles title searches, escrow, and Land Registry transfer. Under TCI anti-money-laundering regulations, buyers provide a notarized passport copy, proof of residential address, bank reference letter, and source-of-funds verification.'
+      },
+      // Investment, Yields & Returns
+      {
+        category: 'Investment, Yields & Returns',
+        q: 'What rental yields do TCI villas and Grace Bay condos typically generate?',
+        a: 'Well-positioned beachfront villas and Grace Bay resort condos commonly generate 4% to 7%+ net annual yields depending on personal owner usage, nightly rate positioning, and management structure. Short-term vacation rentals enjoy high winter occupancy and strong year-round demand.'
+      },
+      {
+        category: 'Investment, Yields & Returns',
+        q: 'How do hotel condo rental programs and revenue splits work?',
+        a: 'Resort-managed condominiums place your suite into an on-site hospitality pool handling marketing, housekeeping, and front-desk check-in. Revenue splits commonly range from 50/50 to 60/40 (owner/operator) after booking fees, while private villas managed by boutique agencies typically pay 15%–25% management commissions.'
+      },
+      {
+        category: 'Investment, Yields & Returns',
+        q: 'What is the 12% TCIG Tourism Accommodation Tax?',
+        a: 'Short-term rentals under 90 days are subject to a 12% Turks & Caicos Islands Government (TCIG) accommodation tax. This tax is passed directly to the vacationing guest on their booking invoice and remitted by your property manager.'
+      },
+      {
+        category: 'Investment, Yields & Returns',
+        q: 'Are branded residences a strong investment in Turks & Caicos?',
+        a: 'Yes. Branded residences (such as The Ritz-Carlton, South Bank, Andaz, and St. Regis) command strong resale premiums and effortless lock-and-leave convenience thanks to five-star amenities, global brand loyalty, and turnkey rental management.'
+      },
+      // Areas & Neighbourhoods
+      {
+        category: 'Areas & Neighbourhoods',
+        q: 'What is the difference between Grace Bay and Long Bay Beach?',
+        a: 'Grace Bay is the walkable heart of Providenciales, famous for its calm, reef-protected powder-white beach, fine dining, shopping, and luxury beachfront condos. Long Bay Beach offers three miles of waist-deep turquoise water, larger gated villa compounds, cooling trade winds, and world-class kiteboarding.'
+      },
+      {
+        category: 'Areas & Neighbourhoods',
+        q: 'What makes Leeward, Chalk Sound, and Turtle Cove distinct?',
+        a: 'Leeward is a gated residential and yachting enclave on the eastern tip with deep-water canals and private boat docks. Chalk Sound is a protected national park lagoon famous for electric-blue water and serene villas. Turtle Cove offers walkable marina living, restaurants, and reef snorkeling.'
+      },
+      {
+        category: 'Areas & Neighbourhoods',
+        q: 'Where are the best areas to buy land or build a custom villa?',
+        a: 'Prime residential land opportunities include Long Bay Hills, Leeward canal lots, Chalk Sound / Silly Creek, Turtle Tail, and private-airstrip islands such as Ambergris Cay, where buyers can design custom modern estates with long-term appreciation upside.'
+      },
+      // Living in Turks & Caicos
+      {
+        category: 'Living in Turks & Caicos',
+        q: 'What is the official currency, healthcare, and internet connectivity like?',
+        a: 'The official currency is the US Dollar (USD). Providenciales features a modern hospital (Cheshire Hall Medical Centre) alongside private clinics, direct flights to major US, Canadian, and UK hubs, and high-speed fiber internet (including Starlink support) ideal for remote executives.'
+      },
+      {
+        category: 'Living in Turks & Caicos',
+        q: 'Can I obtain residency in Turks & Caicos by purchasing real estate?',
+        a: 'Yes. Qualifying real estate investments (typically $1,000,000+ in Providenciales or $300,000+ in Grand Turk and the Family Islands, combined with holding the asset and meeting good-character criteria) allow owners to apply for a Permanent Residence Certificate (PRC).'
+      },
+      {
+        category: 'Living in Turks & Caicos',
+        q: 'What ongoing costs should I budget for after purchasing?',
+        a: 'With $0 annual property tax, your primary recurring costs are property/hurricane insurance (typically 0.6%–1.1% of replacement value), electricity/water, pool and landscaping maintenance, and monthly HOA/strata fees if purchasing within a condominium or gated community.'
+      },
+      {
+        category: 'Living in Turks & Caicos',
+        q: 'What is the hurricane risk and building standard in TCI?',
+        a: 'Modern Turks & Caicos homes are engineered to strict Miami-Dade/Caribbean hurricane codes using reinforced concrete block construction, poured concrete roofs, and impact-rated glazing, keeping structures resilient and insurable.'
+      },
+      // Building & Outer Islands
+      {
+        category: 'Building & Outer Islands',
+        q: 'Why consider the Outer Islands (Ambergris Cay, North & Middle Caicos, South Caicos)?',
+        a: 'The Outer Islands offer dramatic elevation, untouched beaches, lower entry prices, and reduced Stamp Duty (6.5% on North & Middle Caicos). Ambergris Cay even features a private 5,700-foot runway with on-island customs for private aviation owners.'
+      },
+      {
+        category: 'Building & Outer Islands',
+        q: 'How much does it cost to build a custom villa and obtain planning approval?',
+        a: 'Custom luxury construction in Providenciales generally ranges from $550 to $900+ per square foot depending on finishes and coastal engineering. Projects follow a two-stage Department of Planning process: Outline Development Approval (ODA) followed by Detailed Development Permission (DDP).'
+      },
+      // Selling & Representation
+      {
+        category: 'Selling & Representation',
+        q: 'Does buyer representation cost anything when purchasing through turksandcaicoslistings.com?',
+        a: 'No. In Turks & Caicos, real estate brokerage commissions are paid by the seller at closing. Buyers receive full advisory representation, off-market access, comparative valuation analysis, and closing coordination at zero direct fee.'
+      },
+      {
+        category: 'Selling & Representation',
+        q: 'How does turksandcaicoslistings.com market featured properties?',
+        a: 'Every featured listing receives both an analytical MLS® listing page and a dedicated, distraction-free editorial landing page engineered for targeted digital campaigns, international buyer outreach, and private virtual or on-island showings.'
+      }
+    ];
+
+    // Helper: Format USD Currency
+    function formatUSD(amount) {
+      return '$' + Number(amount).toLocaleString('en-US');
+    }
+
+    // Helper: Non-blocking Toast Message Box (Replaces alert())
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-realtor-dark text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 animate-view';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-realtor-red shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    // =====================================================================
+    // ROUTING, QUICK JUMP & DUAL-ENTRY PROPERTY CARD HELPERS
+    // =====================================================================
+    function populateQuickJumpSelect() {
+      const select = document.getElementById('quick-property-select');
+      if (!select) return;
+      select.innerHTML = `<option value="">Preview Ad Page...</option>` + properties.map(p => `
+        <option value="${p.id}">#${p.index} /${p.slug}</option>
+      `).join('');
+    }
+
+    function handleQuickJump(propertyId) {
+      if (!propertyId) return;
+      openPropertyPage(propertyId, 'landing');
+      const select = document.getElementById('quick-property-select');
+      if (select) select.value = '';
+    }
+
+    function navigateTo(view, propertyId = null) {
+      currentRoute = { view, propertyId };
+
+      const globalHeader = document.getElementById('global-header');
+      const landingHeader = document.getElementById('landing-header');
+      const hubView = document.getElementById('hub-view');
+      const mapView = document.getElementById('map-view');
+      const landingView = document.getElementById('property-landing-view');
+      const listingView = document.getElementById('property-listing-view');
+      const rentView = document.getElementById('rent-view');
+      const faqView = document.getElementById('faq-view');
+      const navLinkRent = document.getElementById('nav-link-rent');
+      const navLinkFaq = document.getElementById('nav-link-faq');
+
+      const btnHub = document.getElementById('btn-view-hub');
+      const btnMap = document.getElementById('btn-view-map');
+
+      // Hide all views first
+      hubView.classList.add('hidden');
+      mapView.classList.add('hidden');
+      mapView.classList.remove('flex');
+      landingView.classList.add('hidden');
+      listingView.classList.add('hidden');
+      rentView.classList.add('hidden');
+      if (faqView) faqView.classList.add('hidden');
+
+      // Highlight Rent nav link when active
+      if (navLinkRent) {
+        if (view === 'rent') {
+          navLinkRent.classList.add('border-realtor-red', 'text-realtor-red');
+          navLinkRent.classList.remove('border-transparent');
+        } else {
+          navLinkRent.classList.remove('border-realtor-red', 'text-realtor-red');
+          navLinkRent.classList.add('border-transparent');
+        }
+      }
+
+      // Highlight FAQ nav link when active
+      if (navLinkFaq) {
+        if (view === 'faq') {
+          navLinkFaq.classList.add('border-realtor-red', 'text-realtor-red');
+          navLinkFaq.classList.remove('border-transparent');
+        } else {
+          navLinkFaq.classList.remove('border-realtor-red', 'text-realtor-red');
+          navLinkFaq.classList.add('border-transparent');
+        }
+      }
+
+      // Toggle distraction-free campaign header vs global header
+      if (view === 'landing') {
+        globalHeader.classList.add('hidden');
+        landingHeader.classList.remove('hidden');
+      } else {
+        landingHeader.classList.add('hidden');
+        globalHeader.classList.remove('hidden');
+      }
+
+      // Sync Portfolio Hub vs Map Search toggle buttons
+      if (view === 'map') {
+        btnMap.classList.add('bg-white', 'text-realtor-dark', 'shadow-sm');
+        btnMap.classList.remove('text-realtor-muted');
+        btnHub.classList.remove('bg-white', 'text-realtor-dark', 'shadow-sm');
+        btnHub.classList.add('text-realtor-muted');
+      } else {
+        btnHub.classList.add('bg-white', 'text-realtor-dark', 'shadow-sm');
+        btnHub.classList.remove('text-realtor-muted');
+        btnMap.classList.remove('bg-white', 'text-realtor-dark', 'shadow-sm');
+        btnMap.classList.add('text-realtor-muted');
+      }
+
+      // Activate requested view
+      if (view === 'hub') {
+        hubView.classList.remove('hidden');
+        renderHomepageGrid();
+      } else if (view === 'map') {
+        mapView.classList.remove('hidden');
+        mapView.classList.add('flex');
+        applyMapFilters();
+      } else if (view === 'rent') {
+        rentView.classList.remove('hidden');
+      } else if (view === 'faq') {
+        if (faqView) {
+          renderFaqPills();
+          renderFaqList();
+          faqView.classList.remove('hidden');
+        }
+      } else if (view === 'landing' && propertyId) {
+        const prop = properties.find(p => p.id === propertyId);
+        if (prop) {
+          renderPropertyLandingPage(prop);
+          landingView.classList.remove('hidden');
+        }
+      } else if (view === 'listing' && propertyId) {
+        const prop = properties.find(p => p.id === propertyId);
+        if (prop) {
+          renderPropertyListingPage(prop);
+          listingView.classList.remove('hidden');
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openPropertyPage(propertyId, mode = 'landing') {
+      navigateTo(mode, propertyId);
+    }
+
+    function switchActivePropertyMode(targetMode) {
+      if (!currentRoute.propertyId) return;
+      navigateTo(targetMode, currentRoute.propertyId);
+    }
+
+    function createListingCardHTML(prop, isCompact = false) {
+      const isSaved = savedIds.has(prop.id);
+      const badgeColors = {
+        new: 'bg-realtor-red text-white',
+        reduced: 'bg-emerald-600 text-white',
+        highlight: 'bg-realtor-dark/90 text-white'
+      };
+      const badgeClass = badgeColors[prop.badgeType] || 'bg-realtor-dark text-white';
+
+      const metricsLine = prop.propertyType === 'Land'
+        ? `<span class="font-extrabold text-realtor-dark">${prop.lot}</span> <span class="text-gray-400 mx-1">•</span> <span class="text-realtor-muted font-medium">Oceanfront Homesite</span>`
+        : `<span class="font-extrabold text-realtor-dark">${prop.beds}</span> <span class="text-realtor-muted">bed</span>
+           <span class="text-gray-300 mx-1">•</span>
+           <span class="font-extrabold text-realtor-dark">${prop.baths}</span> <span class="text-realtor-muted">bath</span>
+           <span class="text-gray-300 mx-1">•</span>
+           <span class="font-extrabold text-realtor-dark">${prop.sqft.toLocaleString()}</span> <span class="text-realtor-muted">sqft</span>`;
+
+      return `
+        <article 
+          onclick="openPropertyPage('${prop.id}', 'listing')"
+          onmouseenter="highlightMapPin('${prop.id}', true)"
+          onmouseleave="highlightMapPin('${prop.id}', false)"
+          class="group bg-white rounded-[12px] border border-realtor-border overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-200 cursor-pointer flex flex-col justify-between"
+        >
+          <!-- Image Header -->
+          <div class="relative ${isCompact ? 'h-44' : 'h-52'} overflow-hidden bg-gray-100">
+            <img 
+              src="${prop.images[0]}" 
+              onerror="this.src='https://placehold.co/800x550/0f172a/ffffff?text=${encodeURIComponent(prop.title)}'"
+              alt="${prop.title}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15"></div>
+
+            <!-- Top-Left Status Pill -->
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shadow-sm ${badgeClass}">
+              #${prop.index} • ${prop.statusBadge}
+            </span>
+
+            <!-- Top-Right Heart Save Button -->
+            <button 
+              type="button"
+              onclick="toggleSaveProperty(event, '${prop.id}')" 
+              aria-label="Save property"
+              class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center transition transform active:scale-90 cursor-pointer"
+            >
+              <svg class="w-5 h-5 ${isSaved ? 'text-realtor-red fill-current' : 'text-realtor-dark'}" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+
+            <!-- Bottom-Left Waterfront Tag -->
+            <span class="absolute bottom-2.5 left-3 px-2 py-0.5 rounded bg-black/65 backdrop-blur-xs text-white text-[11px] font-semibold">
+              ${prop.propertyType} • ${prop.waterfront}
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-3.5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-2">
+                <p class="text-[20px] font-extrabold text-realtor-dark tracking-tight leading-snug">${formatUSD(prop.price)}</p>
+                <span class="text-[11px] font-bold text-realtor-teal">${prop.area}</span>
+              </div>
+
+              <h3 class="text-[14px] font-bold text-realtor-dark mt-0.5 truncate">${prop.title}</h3>
+
+              <p class="text-[12px] mt-1 truncate">
+                ${metricsLine}
+              </p>
+
+              <p class="text-[12px] text-realtor-muted mt-0.5 truncate" title="${prop.address}">
+                ${prop.address}
+              </p>
+            </div>
+
+            <!-- Single Clean Listing CTA (Ad Landing Pages remain directly linkable via URL / slug) -->
+            <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
+              <span class="text-[11px] font-semibold text-realtor-muted truncate">${prop.mls}</span>
+              <button 
+                type="button"
+                onclick="openPropertyPage('${prop.id}', 'listing')" 
+                class="py-1.5 px-3.5 rounded-lg bg-realtor-red hover:bg-realtor-redHover text-white text-[11px] font-bold transition text-center cursor-pointer shrink-0"
+              >
+                View Listing →
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =====================================================================
+    // RENDER DEDICATED PROPERTY LANDING PAGE (Cohesive Brand & Typography)
+    // =====================================================================
+    function renderPropertyLandingPage(prop) {
+      const isSaved = savedIds.has(prop.id);
+      const otherProperties = properties.filter(p => p.id !== prop.id).slice(0, 4);
+
+      // Update Minimal Landing Header
+      document.getElementById('landing-header-title').innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-realtor-red"></span>
+        <span>Property #${prop.index} of 8 • ${prop.title} (${prop.priceShort})</span>
+      `;
+      document.getElementById('landing-saved-count-badge').textContent = savedIds.size;
+
+      const container = document.getElementById('property-landing-view');
+      container.innerHTML = `
+        <!-- 1. COHESIVE BRAND HERO (Same Inter Bold Typography & Clean Overlay as Homepage Hero) -->
+        <div class="relative w-full min-h-[500px] sm:min-h-[560px] flex items-end bg-realtor-dark overflow-hidden">
+          <img 
+            src="${prop.images[0]}" 
+            onerror="this.src='https://placehold.co/1920x700/1a1a1a/ffffff?text=${encodeURIComponent(prop.title)}'"
+            alt="${prop.title}" 
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25"></div>
+
+          <div class="relative z-10 max-w-[1380px] mx-auto w-full px-4 sm:px-6 pb-12 pt-20">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs font-bold uppercase tracking-wider mb-4">
+                <span class="w-2 h-2 rounded-full bg-realtor-red"></span>
+                <span>${prop.heroEyebrow}</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.12] tracking-tight">
+                ${prop.title}
+              </h1>
+              <p class="text-base sm:text-xl text-white/90 font-medium mt-3 leading-relaxed">
+                ${prop.tagline}
+              </p>
+
+              <!-- Key Metrics Bar -->
+              <div class="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 text-white">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-white/75 font-semibold">Asking Price</span>
+                  <span class="text-2xl sm:text-3xl font-extrabold tracking-tight">${formatUSD(prop.price)}</span>
+                </div>
+                <div class="h-9 w-px bg-white/25"></div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-white/75 font-semibold">Property Specs</span>
+                  <span class="text-sm sm:text-base font-bold">
+                    ${prop.propertyType === 'Land' ? prop.lot : `${prop.beds} Bed • ${prop.baths} Bath • ${prop.sqft.toLocaleString()} Sq Ft`}
+                  </span>
+                </div>
+                <div class="h-9 w-px bg-white/25 hidden sm:block"></div>
+                <div class="hidden sm:block">
+                  <span class="block text-[11px] uppercase tracking-wider text-white/75 font-semibold">TCI Ownership</span>
+                  <span class="text-sm sm:text-base font-bold text-emerald-300">$0 Annual Property Tax</span>
+                </div>
+              </div>
+
+              <!-- Unified Pill Action Buttons -->
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <button onclick="scrollToLandingCTA()" class="px-7 py-3.5 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white font-extrabold text-sm sm:text-[15px] shadow-sm transition cursor-pointer">
+                  Request Private Showing & Brochure
+                </button>
+                <button onclick="openPropertyPage('${prop.id}', 'listing')" class="px-6 py-3.5 rounded-full bg-white hover:bg-gray-100 text-realtor-dark font-bold text-sm sm:text-[15px] shadow-sm transition flex items-center gap-2 cursor-pointer">
+                  <span>View MLS Listing & Stamp Duty</span>
+                  <svg class="w-4 h-4 text-realtor-red" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <button onclick="toggleSaveProperty(event, '${prop.id}'); renderPropertyLandingPage(properties.find(p=>p.id==='${prop.id}'))" class="px-4 py-3.5 rounded-full bg-black/50 hover:bg-black/70 border border-white/30 text-white text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                  <svg class="w-5 h-5 ${isSaved ? 'text-realtor-red fill-current' : 'text-white'}" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                  <span>${isSaved ? 'Saved' : 'Save'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CROSS-LINK BRIDGE BAR -->
+        <div class="bg-realtor-light border-b border-realtor-border">
+          <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-realtor-dark font-semibold">
+              <span class="px-2.5 py-0.5 rounded-full bg-realtor-red text-white text-[10px] uppercase font-extrabold tracking-wider">Property Spotlight</span>
+              <span>Viewing the dedicated landing page for <strong>${prop.title}</strong> (${prop.mls}).</span>
+            </div>
+            <button onclick="openPropertyPage('${prop.id}', 'listing')" class="font-bold text-realtor-red hover:underline flex items-center gap-1 cursor-pointer">
+              Switch to MLS Listing Page (Full Specs & Stamp Duty Calculator) →
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. LIFESTYLE NARRATIVE & 3 SIGNATURE HIGHLIGHTS (Unified Sans Typography & Card Tokens) -->
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-14">
+          <div class="max-w-3xl mx-auto text-center">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-realtor-teal">The Residence & Setting • ${prop.area}</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-realtor-dark tracking-tight mt-2">
+              Architectural Coastal Living in ${prop.area}
+            </h2>
+            <p class="text-sm sm:text-base text-realtor-muted leading-relaxed mt-4">
+              ${prop.editorialStory}
+            </p>
+          </div>
+
+          <!-- 3 Signature Highlights Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+            ${prop.highlights.map((h, idx) => `
+              <div class="rounded-2xl border border-realtor-border bg-white p-6 shadow-card hover:shadow-card-hover transition">
+                <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-100 text-realtor-red font-extrabold flex items-center justify-center text-sm mb-4">
+                  0${idx + 1}
+                </div>
+                <h3 class="text-lg font-extrabold text-realtor-dark tracking-tight">${h.title}</h3>
+                <p class="text-sm text-realtor-muted mt-2 leading-relaxed">${h.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 4. VISUAL GALLERY SHOWCASE -->
+        <div class="bg-realtor-light py-14 border-y border-realtor-border">
+          <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-realtor-teal">Visual Tour</span>
+                <h3 class="text-2xl font-extrabold text-realtor-dark tracking-tight mt-1">Inside & Out: ${prop.title}</h3>
+              </div>
+              <button onclick="openPropertyPage('${prop.id}', 'listing')" class="text-sm font-bold text-realtor-red hover:underline transition cursor-pointer">
+                Inspect full MLS data & closing costs →
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2 h-72 sm:h-96 rounded-2xl overflow-hidden border border-realtor-border shadow-card bg-gray-100">
+                <img src="${prop.images[1]}" alt="Residence Interior" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              </div>
+              <div class="h-72 sm:h-96 rounded-2xl overflow-hidden border border-realtor-border shadow-card bg-gray-100">
+                <img src="${prop.images[2]}" alt="Outdoor Living" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              </div>
+              <div class="h-64 rounded-2xl overflow-hidden border border-realtor-border shadow-card bg-gray-100">
+                <img src="${prop.images[3]}" alt="Coastline" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              </div>
+              <div class="md:col-span-2 h-64 rounded-2xl overflow-hidden border border-realtor-border shadow-card bg-gray-100">
+                <img src="${prop.images[4]}" alt="Turks and Caicos Panorama" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. FOCUSED CONVERSION SECTION (Cohesive Light Surface + Realtor Red CTA) -->
+        <div id="landing-cta-section" class="max-w-[1280px] mx-auto px-4 sm:px-6 py-16">
+          <div class="rounded-2xl border border-realtor-border bg-white overflow-hidden shadow-card grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between bg-realtor-light border-b lg:border-b-0 lg:border-r border-realtor-border">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-realtor-red text-[11px] font-extrabold uppercase tracking-wider">
+                  Private Representation • ${prop.area}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-realtor-dark tracking-tight mt-4 leading-tight">
+                  Experience ${prop.title} in Person or via Live Video
+                </h2>
+                <p class="text-sm sm:text-base text-realtor-muted mt-3 leading-relaxed">
+                  Receive the confidential digital brochure, architectural floor plans, historical rental performance, and TCI Stamp Duty closing sheet directly from our Providenciales advisory desk.
+                </p>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-realtor-border grid grid-cols-2 gap-4 text-xs">
+                <div class="bg-white p-3.5 rounded-xl border border-realtor-border">
+                  <span class="text-realtor-muted block font-semibold">MLS® Reference</span>
+                  <span class="font-extrabold text-realtor-dark text-sm mt-0.5 block">${prop.mls}</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-realtor-border">
+                  <span class="text-realtor-muted block font-semibold">Projected Yield / Status</span>
+                  <span class="font-extrabold text-emerald-700 text-sm mt-0.5 block">${prop.estRentalAnnual}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 p-8 sm:p-10 bg-white text-realtor-dark">
+              <h3 class="text-xl font-extrabold text-realtor-dark tracking-tight">Request Brochure & Private Tour</h3>
+              <p class="text-xs text-realtor-muted mt-1">Pre-filled for <strong class="text-realtor-dark">${prop.title}</strong> • Response within 2 hours</p>
+
+              <form onsubmit="submitPropertyLead(event, '${prop.title}', 'Landing Page')" class="mt-5 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" required placeholder="First & Last Name" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+                  <input type="tel" placeholder="Phone / WhatsApp" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+                </div>
+                <input type="email" required placeholder="Email Address" class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+                <select class="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm font-semibold text-realtor-dark bg-white focus:outline-none">
+                  <option>Schedule a Private In-Person Tour in TCI</option>
+                  <option>Request a Live FaceTime / Zoom Walkthrough</option>
+                  <option>Send Digital Brochure, Floor Plans & Rental Projections</option>
+                </select>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white font-extrabold text-sm sm:text-base shadow-sm transition cursor-pointer">
+                  Send Private Inquiry for ${prop.title}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. "MORE FEATURED PROPERTIES" PORTFOLIO LOOP -->
+        <div class="bg-realtor-light border-t border-realtor-border py-14">
+          <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="text-2xl font-extrabold text-realtor-dark tracking-tight">Explore More Featured Properties</h3>
+                <p class="text-sm text-realtor-muted mt-0.5">Continue browsing our curated Turks & Caicos collection</p>
+              </div>
+              <button onclick="navigateTo('hub')" class="px-4 py-2 rounded-full bg-white border border-realtor-border text-xs sm:text-sm font-bold text-realtor-dark hover:border-realtor-dark transition cursor-pointer">
+                View All Properties
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${otherProperties.map(p => createListingCardHTML(p, false)).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. UNIFIED BRAND FOOTER -->
+        <footer class="border-t border-realtor-border bg-white">
+          <div class="max-w-[1380px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-realtor-muted">
+            <div class="font-extrabold text-base text-realtor-dark">
+              turksandcaicos<span class="text-realtor-red">listings</span>.com
+            </div>
+            <div class="flex flex-wrap gap-5 font-semibold text-realtor-dark">
+              <button onclick="navigateTo('hub')" class="hover:text-realtor-red cursor-pointer">All Properties</button>
+              <button onclick="navigateTo('map')" class="hover:text-realtor-red cursor-pointer">Interactive Map</button>
+              <button onclick="openPropertyPage('${prop.id}', 'listing')" class="hover:text-realtor-red cursor-pointer">MLS Listing Specs</button>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    function scrollToLandingCTA() {
+      const el = document.getElementById('landing-cta-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // RENDER DEDICATED PROPERTY LISTING PAGE (Full MLS Specs & Calculator)
+    // =====================================================================
+    function renderPropertyListingPage(prop) {
+      const isSaved = savedIds.has(prop.id);
+      const otherProperties = properties.filter(p => p.id !== prop.id).slice(0, 4);
+
+      const container = document.getElementById('property-listing-view');
+      container.innerHTML = `
+        <!-- 1. BREADCRUMB & DUAL-PAGE SWITCHER BAR -->
+        <div class="bg-realtor-light border-b border-realtor-border">
+          <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center gap-2 text-xs font-semibold text-realtor-muted overflow-x-auto no-scrollbar whitespace-nowrap">
+              <button onclick="navigateTo('hub')" class="hover:text-realtor-dark cursor-pointer">All Properties</button>
+              <span>/</span>
+              <button onclick="filterByArea('${prop.area}')" class="hover:text-realtor-dark cursor-pointer">${prop.area}</button>
+              <span>/</span>
+              <span class="text-realtor-dark font-bold">${prop.title} (MLS Listing View)</span>
+            </nav>
+
+            <!-- Cross-Link to Editorial Landing Page -->
+            <div class="flex items-center gap-2">
+              <button onclick="openPropertyPage('${prop.id}', 'landing')" class="px-3.5 py-1.5 rounded-full bg-realtor-dark hover:bg-black text-white text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                <span>✨ View Editorial Landing Page</span>
+              </button>
+              <button onclick="toggleSaveProperty(event, '${prop.id}'); renderPropertyListingPage(properties.find(p=>p.id==='${prop.id}'))" class="px-3.5 py-1.5 rounded-full bg-white border border-gray-300 hover:border-realtor-dark text-xs font-bold text-realtor-dark transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4 ${isSaved ? 'text-realtor-red fill-current' : 'text-realtor-dark'}" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                <span>${isSaved ? 'Saved to Shortlist' : 'Save'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MAIN MLS LISTING BODY -->
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-6">
+          
+          <!-- 5-Photo Bento-Box Gallery Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-2.5 h-[280px] sm:h-[430px] rounded-2xl overflow-hidden relative">
+            <div class="md:col-span-2 md:row-span-2 relative group overflow-hidden bg-gray-100">
+              <img src="${prop.images[0]}" alt="${prop.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-realtor-red text-white text-xs font-bold shadow">
+                #${prop.index} • ${prop.statusBadge}
+              </span>
+            </div>
+            <div class="hidden md:block relative overflow-hidden bg-gray-100">
+              <img src="${prop.images[1]}" alt="Interior" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            </div>
+            <div class="hidden md:block relative overflow-hidden bg-gray-100">
+              <img src="${prop.images[2]}" alt="Pool & Terrace" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            </div>
+            <div class="hidden md:block relative overflow-hidden bg-gray-100">
+              <img src="${prop.images[3]}" alt="Waterfront" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            </div>
+            <div class="hidden md:block relative overflow-hidden bg-gray-100">
+              <img src="${prop.images[4]}" alt="Beach View" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              <button onclick="showToast('Full 38-photo HD gallery & 3D Matterport floor plan loaded.')" class="absolute bottom-3 right-3 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-realtor-dark text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition cursor-pointer">
+                View all 38 photos
+              </button>
+            </div>
+          </div>
+
+          <!-- Two-Column Detail Layout: Left Specs/Calculator + Right Sticky Lead Form -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+            
+            <!-- Left 7 Columns -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-realtor-teal uppercase tracking-wider">
+                  <span>For Sale</span>
+                  <span>•</span>
+                  <span>${prop.propertyType}</span>
+                  <span>•</span>
+                  <span>${prop.waterfront}</span>
+                  <span>•</span>
+                  <span>${prop.mls}</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-realtor-dark mt-1">${prop.title}</h1>
+                <p class="text-3xl sm:text-4xl font-extrabold text-realtor-dark mt-2">${formatUSD(prop.price)}</p>
+                <p class="text-base font-bold text-realtor-dark mt-2">
+                  ${prop.propertyType === 'Land' 
+                    ? `${prop.lot} • Oceanfront Acreage` 
+                    : `${prop.beds} bed • ${prop.baths} bath • ${prop.sqft.toLocaleString()} sqft • ${prop.lot}`}
+                </p>
+                <p class="text-sm text-realtor-muted mt-1">${prop.address}</p>
+              </div>
+
+              <!-- Cross-Link Banner to Landing Page Story -->
+              <div class="rounded-xl bg-gradient-to-r from-neutral-900 to-neutral-800 text-white p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Campaign & Lifestyle View Available</span>
+                  <p class="text-sm font-bold mt-0.5">Explore the architectural story & lifestyle highlights for ${prop.title}</p>
+                </div>
+                <button onclick="openPropertyPage('${prop.id}', 'landing')" class="px-4 py-2 rounded-full bg-white text-realtor-dark text-xs font-extrabold hover:bg-gray-100 transition shrink-0 cursor-pointer">
+                  Open Landing Page →
+                </button>
+              </div>
+
+              <!-- Key MLS Facts Grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-realtor-light border border-realtor-border text-xs">
+                <div>
+                  <span class="text-realtor-muted block">Property Type</span>
+                  <span class="font-bold text-realtor-dark text-sm">${prop.propertyType}</span>
+                </div>
+                <div>
+                  <span class="text-realtor-muted block">Island / District</span>
+                  <span class="font-bold text-realtor-dark text-sm">${prop.area}</span>
+                </div>
+                <div>
+                  <span class="text-realtor-muted block">Year Built</span>
+                  <span class="font-bold text-realtor-dark text-sm">${prop.yearBuilt || 'Vacant Land'}</span>
+                </div>
+                <div>
+                  <span class="text-realtor-muted block">Annual Property Tax</span>
+                  <span class="font-bold text-emerald-700 text-sm">$0 / yr (TCI)</span>
+                </div>
+                <div>
+                  <span class="text-realtor-muted block">HOA / Strata</span>
+                  <span class="font-bold text-realtor-dark text-sm">${prop.hoaMonthly ? formatUSD(prop.hoaMonthly) + '/mo' : 'None ($0)'}</span>
+                </div>
+                <div>
+                  <span class="text-realtor-muted block">Est. Rental Income</span>
+                  <span class="font-bold text-realtor-dark text-sm">${prop.estRentalAnnual}</span>
+                </div>
+              </div>
+
+              <!-- Property MLS Description -->
+              <div>
+                <h2 class="text-lg font-extrabold text-realtor-dark mb-2">MLS® Property Overview</h2>
+                <p class="text-sm text-gray-700 leading-relaxed">${prop.description}</p>
+                <p class="text-xs text-realtor-muted mt-3">Listed by <strong class="text-realtor-dark">${prop.brokerage}</strong> • ${prop.mls}</p>
+              </div>
+
+              <!-- Interactive Turks & Caicos Stamp Duty & Closing Cost Calculator -->
+              <div class="rounded-2xl border border-realtor-border bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-realtor-red">TCI Closing Cost Estimator</span>
+                    <h3 class="text-base font-extrabold text-realtor-dark">Turks & Caicos Stamp Duty Calculator</h3>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">0% Annual Tax</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-realtor-muted mb-1">Purchase Price (USD)</label>
+                    <input 
+                      id="calc-price-input" 
+                      type="number" 
+                      value="${prop.price}" 
+                      oninput="recalculateStampDuty()"
+                      class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm font-bold text-realtor-dark focus:outline-none focus:border-realtor-dark"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-realtor-muted mb-1">Island / District Rate</label>
+                    <select id="calc-island-rate" onchange="recalculateStampDuty()" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm font-bold text-realtor-dark bg-white focus:outline-none">
+                      <option value="0.10" selected>Providenciales / West Caicos (10%)</option>
+                      <option value="0.08">Grand Turk / South Caicos (8%)</option>
+                      <option value="0.065">North & Middle Caicos / Ambergris (6.5%)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Breakdown Results -->
+                <div class="mt-4 pt-4 border-t border-gray-100 grid grid-cols-3 gap-3 text-center">
+                  <div class="p-2.5 rounded-xl bg-gray-50">
+                    <span class="block text-[11px] text-realtor-muted font-semibold">One-Time Stamp Duty</span>
+                    <span id="calc-stamp-output" class="text-sm sm:text-base font-extrabold text-realtor-dark mt-0.5 block"></span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-gray-50">
+                    <span class="block text-[11px] text-realtor-muted font-semibold">Est. Legal & Title (1%)</span>
+                    <span id="calc-legal-output" class="text-sm sm:text-base font-extrabold text-realtor-dark mt-0.5 block"></span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-red-50 border border-red-100">
+                    <span class="block text-[11px] text-realtor-red font-bold">Total Est. Cash Required</span>
+                    <span id="calc-total-output" class="text-sm sm:text-base font-extrabold text-realtor-red mt-0.5 block"></span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-realtor-muted mt-2.5">
+                  *Stamp duty is a one-time government transfer tax paid at closing. Turks & Caicos levies <strong>zero annual property taxes</strong> thereafter.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right 5 Columns: Sticky Realtor.com Lead Capture Form -->
+            <div class="lg:col-span-5">
+              <div class="sticky top-20 rounded-2xl border border-realtor-border bg-white p-5 shadow-card">
+                <h3 class="text-lg font-extrabold text-realtor-dark">More about this listing</h3>
+                <p class="text-xs text-realtor-muted mt-0.5">Connect directly with a licensed TCI luxury specialist</p>
+
+                <!-- Tour Type Toggle -->
+                <div class="grid grid-cols-2 gap-2 mt-4 bg-gray-100 p-1 rounded-xl text-xs font-bold">
+                  <button type="button" onclick="setTourType(this)" class="tour-btn py-2 rounded-lg bg-white text-realtor-dark shadow-xs cursor-pointer">Tour in Person</button>
+                  <button type="button" onclick="setTourType(this)" class="tour-btn py-2 rounded-lg text-realtor-muted hover:text-realtor-dark cursor-pointer">Live Video Tour</button>
+                </div>
+
+                <form onsubmit="submitPropertyLead(event, '${prop.title}', 'MLS Listing Page')" class="mt-4 space-y-3">
+                  <input type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+                  <input type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+                  <input type="tel" placeholder="Phone (e.g. +1 649-555-0192)" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-realtor-dark" />
+                  <textarea rows="3" class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-xs text-realtor-dark focus:outline-none focus:border-realtor-dark">I am reviewing the MLS listing for ${prop.title} (${prop.mls}) at ${formatUSD(prop.price)}. Please send the floor plans, strata/HOA sheet, and available viewing times.</textarea>
+
+                  <button type="submit" class="w-full py-3.5 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white font-extrabold text-sm shadow-sm transition cursor-pointer">
+                    Request Info / Schedule Tour
+                  </button>
+                </form>
+
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] text-realtor-muted">
+                  <span>Direct TCI Desk: <strong class="text-realtor-dark">+1 (649) 941-8200</strong></span>
+                  <span class="text-emerald-600 font-bold">● Online Now</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 3. RELATED PROPERTIES FROM THE SHOWCASE -->
+        <div class="bg-realtor-light border-t border-realtor-border py-12 mt-8">
+          <div class="max-w-[1380px] mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <h3 class="text-xl font-extrabold text-realtor-dark">Compare Other Featured Properties</h3>
+                <p class="text-xs text-realtor-muted mt-0.5">Jump directly to any property's Landing Page or MLS Listing Page</p>
+              </div>
+              <button onclick="navigateTo('hub')" class="text-xs sm:text-sm font-bold text-realtor-red hover:underline cursor-pointer">
+                Back to All Properties →
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${otherProperties.map(p => createListingCardHTML(p, false)).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Initialize Stamp Duty Calculation immediately
+      recalculateStampDuty();
+    }
+
+    function recalculateStampDuty() {
+      const priceInput = document.getElementById('calc-price-input');
+      const rateSelect = document.getElementById('calc-island-rate');
+      if (!priceInput || !rateSelect) return;
+
+      const price = Math.max(0, parseFloat(priceInput.value) || 0);
+      const rate = parseFloat(rateSelect.value) || 0.10;
+
+      const stampDuty = Math.round(price * rate);
+      const legalFees = Math.round(price * 0.01);
+      const totalCash = price + stampDuty + legalFees;
+
+      document.getElementById('calc-stamp-output').textContent = formatUSD(stampDuty);
+      document.getElementById('calc-legal-output').textContent = formatUSD(legalFees);
+      document.getElementById('calc-total-output').textContent = formatUSD(totalCash);
+    }
+
+    function setTourType(btn) {
+      document.querySelectorAll('.tour-btn').forEach(b => {
+        b.classList.remove('bg-white', 'text-realtor-dark', 'shadow-xs');
+        b.classList.add('text-realtor-muted');
+      });
+      btn.classList.add('bg-white', 'text-realtor-dark', 'shadow-xs');
+      btn.classList.remove('text-realtor-muted');
+    }
+
+    function submitPropertyLead(e, propertyTitle, sourcePage) {
+      e.preventDefault();
+      showToast(`Inquiry sent for ${propertyTitle} (via ${sourcePage})! A TCI advisor will respond shortly.`);
+    }
+
+    function submitRentalRequest(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const name = formData.get('fullName') || 'there';
+      const island = formData.get('island') || 'Turks & Caicos';
+      const bedrooms = formData.get('bedrooms') || '2';
+      const budget = formData.get('budget') || '$3,500 – $6,000';
+
+      const card = document.getElementById('rent-form-card');
+      card.innerHTML = `
+        <div class="py-10 px-4 text-center space-y-4">
+          <div class="w-14 h-14 rounded-full bg-red-50 border border-red-200 text-realtor-red flex items-center justify-center mx-auto">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h3 class="text-2xl font-extrabold text-realtor-dark tracking-tight">Rental Brief Received, ${name}!</h3>
+          <p class="text-sm text-realtor-muted max-w-md mx-auto leading-relaxed">
+            Our Turks & Caicos leasing specialist is matching your criteria for a <strong class="text-realtor-dark">${bedrooms}-bedroom</strong> rental in <strong class="text-realtor-dark">${island}</strong> (<strong class="text-realtor-dark">${budget}/mo</strong>), including off-market and upcoming leases.
+          </p>
+          <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="navigateTo('hub')" class="px-6 py-3 rounded-full bg-realtor-red hover:bg-realtor-redHover text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+              Explore Properties for Sale
+            </button>
+            <button onclick="resetRentalForm()" class="px-6 py-3 rounded-full border border-realtor-border hover:border-realtor-dark text-xs sm:text-sm font-bold text-realtor-dark transition cursor-pointer">
+              Submit Another Search
+            </button>
+          </div>
+        </div>
+      `;
+      showToast('Rental search request submitted! A TCI specialist will send matches within 24 hours.');
+    }
+
+    function resetRentalForm() {
+      // Re-render page cleanly by reloading the initial rent view markup
+      window.location.reload();
+    }
+
+    // =====================================================================
+    // FAQ PAGE RENDERING, SEARCH & CATEGORY FILTERING
+    // =====================================================================
+    function renderFaqPills() {
+      const container = document.getElementById('faq-category-pills');
+      if (!container) return;
+      container.innerHTML = faqCategories.map(cat => {
+        const isActive = activeFaqCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="setFaqCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? 'bg-realtor-dark text-white shadow-xs'
+                : 'bg-white border border-realtor-border text-realtor-dark hover:border-realtor-dark'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFaqCategory(category) {
+      activeFaqCategory = category;
+      renderFaqPills();
+      renderFaqList();
+    }
+
+    function renderFaqList() {
+      const container = document.getElementById('faq-accordion-container');
+      if (!container) return;
+
+      const searchInput = document.getElementById('faq-search-input');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+      const filtered = faqItems.filter(item => {
+        if (activeFaqCategory !== 'All' && item.category !== activeFaqCategory) return false;
+        if (query) {
+          const hay = `${item.q} ${item.a} ${item.category}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-realtor-border p-10 text-center shadow-card">
+            <p class="text-base font-extrabold text-realtor-dark">No matching questions found</p>
+            <p class="text-xs sm:text-sm text-realtor-muted mt-1">Try a broader keyword or reset your category filter.</p>
+            <button onclick="document.getElementById('faq-search-input').value=''; setFaqCategory('All');" class="mt-4 px-5 py-2.5 rounded-full bg-realtor-red text-white text-xs font-bold cursor-pointer">
+              Reset FAQ Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Group filtered items by category
+      const groups = {};
+      filtered.forEach(item => {
+        if (!groups[item.category]) groups[item.category] = [];
+        groups[item.category].push(item);
+      });
+
+      container.innerHTML = Object.entries(groups).map(([catName, items]) => `
+        <div class="bg-white rounded-2xl border border-realtor-border p-5 sm:p-7 shadow-card">
+          <div class="flex items-center justify-between pb-3 mb-2 border-b border-realtor-border">
+            <h2 class="text-lg sm:text-xl font-extrabold text-realtor-dark tracking-tight">${catName}</h2>
+            <span class="text-xs font-bold text-realtor-muted">${items.length} ${items.length === 1 ? 'Question' : 'Questions'}</span>
+          </div>
+          <div class="divide-y divide-gray-100">
+            ${items.map((item, idx) => `
+              <details class="group py-4" ${idx === 0 && activeFaqCategory !== 'All' ? 'open' : ''}>
+                <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-[15px] text-realtor-dark cursor-pointer list-none select-none hover:text-realtor-red transition">
+                  <span>${item.q}</span>
+                  <span class="w-7 h-7 rounded-full bg-realtor-light group-open:bg-realtor-red group-open:text-white flex items-center justify-center shrink-0 transition">
+                    <svg class="w-4 h-4 transform group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </span>
+                </summary>
+                <p class="mt-3 text-xs sm:text-sm text-realtor-muted leading-relaxed pr-8">
+                  ${item.a}
+                </p>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitFaqQuestion(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Your question has been sent to our Turks & Caicos advisory desk!');
+    }
+
+    function renderHomepageGrid() {
+      const grid = document.getElementById('homepage-listings-grid');
+      if (!grid) return;
+      const filtered = homeGridFilter === 'All'
+        ? properties
+        : properties.filter(p => p.propertyType === homeGridFilter);
+      grid.innerHTML = filtered.map(p => createListingCardHTML(p, false)).join('');
+    }
+
+    function setHomeGridFilter(type) {
+      homeGridFilter = type;
+      document.querySelectorAll('.home-grid-pill').forEach(btn => {
+        if (btn.textContent.includes(type) || (type === 'All' && btn.textContent.includes('All'))) {
+          btn.classList.remove('bg-white', 'text-realtor-dark', 'border', 'border-realtor-border');
+          btn.classList.add('bg-realtor-dark', 'text-white');
+        } else {
+          btn.classList.add('bg-white', 'text-realtor-dark', 'border', 'border-realtor-border');
+          btn.classList.remove('bg-realtor-dark', 'text-white');
+        }
+      });
+      renderHomepageGrid();
+    }
+
+    function setHeroTab(tabName) {
+      activeHeroTab = tabName;
+      document.querySelectorAll('.hero-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('border-white', 'text-white', 'font-bold');
+          btn.classList.remove('border-transparent', 'text-white/85', 'font-semibold');
+        } else {
+          btn.classList.remove('border-white', 'text-white', 'font-bold');
+          btn.classList.add('border-transparent', 'text-white/85', 'font-semibold');
+        }
+      });
+
+      if (tabName === 'Buy') {
+        setHomeGridFilter('All');
+      } else {
+        setHomeGridFilter(tabName);
+      }
+      scrollToHubSection('featured-portfolio-section');
+    }
+
+    function handleHeroSearch(e) {
+      e.preventDefault();
+      const query = document.getElementById('hero-search-input').value.trim();
+      document.getElementById('map-search-input').value = query;
+      navigateTo('map');
+      showToast(query ? `Filtered map to "${query}"` : `Showing all Turks & Caicos properties on map`);
+    }
+
+    function quickSearchPreset(areaQuery, filterTag) {
+      document.getElementById('map-search-input').value = areaQuery;
+      document.getElementById('filter-type').value = 'All';
+      activeWaterfrontFilter = null;
+
+      if (filterTag === 'Villa') {
+        document.getElementById('filter-type').value = 'Villa';
+      } else if (filterTag === 'Beachfront' || filterTag === 'Canal Front') {
+        activeWaterfrontFilter = filterTag;
+      }
+
+      syncWaterfrontButtons();
+      navigateTo('map');
+    }
+
+    function filterByArea(areaName) {
+      document.getElementById('map-search-input').value = areaName;
+      document.getElementById('filter-type').value = 'All';
+      document.getElementById('filter-price').value = 'all';
+      document.getElementById('filter-beds').value = '0';
+      activeWaterfrontFilter = null;
+      syncWaterfrontButtons();
+      navigateTo('map');
+      showToast(`Filtered map to ${areaName}`);
+    }
+
+    function scrollToHubSection(id) {
+      if (currentRoute.view !== 'hub') {
+        navigateTo('hub');
+      }
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    // Map Search Filtering & Pins
+    function toggleWaterfrontFilter(type) {
+      activeWaterfrontFilter = activeWaterfrontFilter === type ? null : type;
+      syncWaterfrontButtons();
+      applyMapFilters();
+    }
+
+    function syncWaterfrontButtons() {
+      const btnBeach = document.getElementById('toggle-beachfront');
+      const btnCanal = document.getElementById('toggle-canal');
+
+      if (activeWaterfrontFilter === 'Beachfront') {
+        btnBeach.classList.add('bg-realtor-dark', 'text-white', 'border-realtor-dark');
+        btnBeach.classList.remove('bg-white', 'text-realtor-dark', 'border-gray-300');
+      } else {
+        btnBeach.classList.remove('bg-realtor-dark', 'text-white', 'border-realtor-dark');
+        btnBeach.classList.add('bg-white', 'text-realtor-dark', 'border-gray-300');
+      }
+
+      if (activeWaterfrontFilter === 'Canal Front') {
+        btnCanal.classList.add('bg-realtor-dark', 'text-white', 'border-realtor-dark');
+        btnCanal.classList.remove('bg-white', 'text-realtor-dark', 'border-gray-300');
+      } else {
+        btnCanal.classList.remove('bg-realtor-dark', 'text-white', 'border-realtor-dark');
+        btnCanal.classList.add('bg-white', 'text-realtor-dark', 'border-gray-300');
+      }
+    }
+
+    function resetMapFilters() {
+      document.getElementById('map-search-input').value = '';
+      document.getElementById('filter-price').value = 'all';
+      document.getElementById('filter-type').value = 'All';
+      document.getElementById('filter-beds').value = '0';
+      document.getElementById('filter-sort').value = 'newest';
+      activeWaterfrontFilter = null;
+      syncWaterfrontButtons();
+      applyMapFilters();
+    }
+
+    function applyMapFilters() {
+      const q = document.getElementById('map-search-input').value.trim().toLowerCase();
+      const priceFilter = document.getElementById('filter-price').value;
+      const typeFilter = document.getElementById('filter-type').value;
+      const bedsFilter = parseInt(document.getElementById('filter-beds').value, 10);
+      const sortFilter = document.getElementById('filter-sort').value;
+
+      let results = properties.filter(p => {
+        if (q) {
+          const hay = `${p.title} ${p.address} ${p.area} ${p.mls} ${p.waterfront}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (priceFilter === 'under2m' && p.price >= 2000000) return false;
+        if (priceFilter === '2mto5m' && (p.price < 2000000 || p.price > 5000000)) return false;
+        if (priceFilter === 'over5m' && p.price <= 5000000) return false;
+        if (typeFilter !== 'All' && p.propertyType !== typeFilter) return false;
+        if (bedsFilter > 0 && p.beds < bedsFilter) return false;
+        if (activeWaterfrontFilter && p.waterfront !== activeWaterfrontFilter) return false;
+        return true;
+      });
+
+      if (sortFilter === 'price-desc') {
+        results.sort((a, b) => b.price - a.price);
+      } else if (sortFilter === 'price-asc') {
+        results.sort((a, b) => a.price - b.price);
+      } else if (sortFilter === 'sqft-desc') {
+        results.sort((a, b) => b.sqft - a.sqft);
+      }
+
+      document.getElementById('map-results-count').textContent = results.length;
+
+      const grid = document.getElementById('map-listings-grid');
+      if (results.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-gray-50 rounded-xl border border-dashed border-gray-300 p-6">
+            <p class="text-base font-bold text-realtor-dark">No matching properties in this area</p>
+            <p class="text-xs text-realtor-muted mt-1">Reset filters to view all featured Turks & Caicos listings.</p>
+            <button onclick="resetMapFilters()" class="mt-4 px-4 py-2 rounded-full bg-realtor-red text-white text-xs font-bold cursor-pointer">Reset Filters</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = results.map(p => createListingCardHTML(p, true)).join('');
+      }
+
+      const pinsContainer = document.getElementById('map-pins-container');
+      pinsContainer.innerHTML = results.map(p => {
+        const isActive = activeMapPinId === p.id;
+        return `
+          <button
+            id="pin-${p.id}"
+            type="button"
+            onclick="selectMapPin('${p.id}')"
+            style="left: ${p.pinX}%; top: ${p.pinY}%;"
+            class="map-pin ${isActive ? 'active bg-realtor-dark text-white ring-4 ring-realtor-red/40' : 'bg-realtor-red text-white hover:bg-realtor-dark'} absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full text-xs font-extrabold shadow-lg border-2 border-white cursor-pointer whitespace-nowrap"
+          >
+            #${p.index} • ${p.priceShort}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function highlightMapPin(id, isHover) {
+      const pin = document.getElementById(`pin-${id}`);
+      if (!pin) return;
+      if (isHover) {
+        pin.classList.add('active', 'bg-realtor-dark');
+        pin.classList.remove('bg-realtor-red');
+      } else if (activeMapPinId !== id) {
+        pin.classList.remove('active', 'bg-realtor-dark');
+        pin.classList.add('bg-realtor-red');
+      }
+    }
+
+    function selectMapPin(id) {
+      activeMapPinId = id;
+      const prop = properties.find(p => p.id === id);
+      if (!prop) return;
+
+      document.querySelectorAll('.map-pin').forEach(el => {
+        el.classList.remove('active', 'bg-realtor-dark', 'ring-4', 'ring-realtor-red/40');
+        el.classList.add('bg-realtor-red');
+      });
+      const activeEl = document.getElementById(`pin-${id}`);
+      if (activeEl) {
+        activeEl.classList.add('active', 'bg-realtor-dark', 'ring-4', 'ring-realtor-red/40');
+        activeEl.classList.remove('bg-realtor-red');
+      }
+
+      const preview = document.getElementById('map-preview-card');
+      preview.classList.remove('hidden');
+      preview.innerHTML = `
+        <div class="flex">
+          <img src="${prop.images[0]}" alt="${prop.title}" class="w-32 h-36 object-cover shrink-0" />
+          <div class="p-3 flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-base font-extrabold text-realtor-dark">${formatUSD(prop.price)}</p>
+                <button onclick="document.getElementById('map-preview-card').classList.add('hidden'); activeMapPinId=null;" class="text-gray-400 hover:text-realtor-dark text-xs font-bold cursor-pointer">✕</button>
+              </div>
+              <p class="text-xs font-bold text-realtor-dark truncate">${prop.title}</p>
+              <p class="text-[11px] text-realtor-muted truncate mt-0.5">${prop.area} • ${prop.waterfront}</p>
+            </div>
+            <div class="mt-2">
+              <button onclick="openPropertyPage('${prop.id}', 'listing')" class="w-full py-1.5 px-3 rounded-lg bg-realtor-red hover:bg-realtor-redHover text-white text-[11px] font-bold transition cursor-pointer">
+                View Listing & Stamp Duty →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =====================================================================
+    // SAVED SHORTLIST & SIDE-BY-SIDE COMPARISON DRAWER
+    // =====================================================================
+    function toggleSaveProperty(event, id) {
+      if (event) event.stopPropagation();
+      const prop = properties.find(p => p.id === id);
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast(`Removed "${prop.title}" from Shortlist`);
+      } else {
+        savedIds.add(id);
+        showToast(`Added "${prop.title}" to Shortlist & Compare`);
+      }
+      updateSavedCounter();
+      renderHomepageGrid();
+      if (currentRoute.view === 'map') applyMapFilters();
+    }
+
+    function updateSavedCounter() {
+      document.getElementById('saved-count-badge').textContent = savedIds.size;
+      const landingBadge = document.getElementById('landing-saved-count-badge');
+      if (landingBadge) landingBadge.textContent = savedIds.size;
+    }
+
+    function openSavedDrawer() {
+      const drawer = document.getElementById('saved-drawer');
+      const content = document.getElementById('saved-drawer-content');
+      drawer.classList.remove('hidden');
+
+      const savedProps = properties.filter(p => savedIds.has(p.id));
+      if (savedProps.length === 0) {
+        content.innerHTML = `
+          <div class="text-center py-12">
+            <p class="text-sm font-bold text-realtor-dark">Your shortlist is currently empty</p>
+            <p class="text-xs text-realtor-muted mt-1">Click the heart icon on any of the 8 properties to save and compare them side by side.</p>
+          </div>
+        `;
+        return;
+      }
+
+      content.innerHTML = `
+        <!-- Saved Cards List -->
+        <div class="space-y-3">
+          ${savedProps.map(p => `
+            <div class="flex items-center gap-3 p-3 rounded-xl border border-realtor-border bg-white">
+              <img src="${p.images[0]}" class="w-20 h-20 rounded-lg object-cover shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-sm font-extrabold text-realtor-dark">${formatUSD(p.price)}</p>
+                  <button onclick="toggleSaveProperty(event, '${p.id}'); openSavedDrawer();" class="text-[11px] font-semibold text-gray-400 hover:text-realtor-red cursor-pointer">Remove</button>
+                </div>
+                <p class="text-xs font-bold text-realtor-dark truncate">${p.title}</p>
+                <p class="text-[11px] text-realtor-muted">${p.area} • ${p.propertyType === 'Land' ? p.lot : `${p.beds} bd / ${p.baths} ba`}</p>
+                <div class="mt-2 flex items-center gap-2">
+                  <button onclick="closeSavedDrawer(); openPropertyPage('${p.id}', 'listing')" class="px-3 py-1 rounded bg-realtor-red hover:bg-realtor-redHover text-white text-[11px] font-bold cursor-pointer">View Listing →</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Side-by-Side Comparison Matrix -->
+        <div class="pt-4 border-t border-realtor-border">
+          <h4 class="text-sm font-extrabold text-realtor-dark mb-3">Side-by-Side Portfolio Comparison (${savedProps.length})</h4>
+          <div class="overflow-x-auto rounded-xl border border-realtor-border">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-realtor-light border-b border-realtor-border font-bold text-realtor-dark">
+                <tr>
+                  <th class="p-2.5">Metric</th>
+                  ${savedProps.map(p => `<th class="p-2.5 min-w-[130px]">#${p.index} ${p.title.split(' ').slice(0, 2).join(' ')}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr>
+                  <td class="p-2.5 font-semibold text-realtor-muted">Asking Price</td>
+                  ${savedProps.map(p => `<td class="p-2.5 font-extrabold text-realtor-dark">${formatUSD(p.price)}</td>`).join('')}
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-realtor-muted">District</td>
+                  ${savedProps.map(p => `<td class="p-2.5 font-semibold">${p.area}</td>`).join('')}
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-realtor-muted">Type & Water</td>
+                  ${savedProps.map(p => `<td class="p-2.5">${p.propertyType} • ${p.waterfront}</td>`).join('')}
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-realtor-muted">Size / Lot</td>
+                  ${savedProps.map(p => `<td class="p-2.5">${p.sqft ? p.sqft.toLocaleString() + ' sqft' : p.lot}</td>`).join('')}
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-realtor-muted">Est. Rental</td>
+                  ${savedProps.map(p => `<td class="p-2.5 text-emerald-700 font-bold">${p.estRentalAnnual}</td>`).join('')}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeSavedDrawer() {
+      document.getElementById('saved-drawer').classList.add('hidden');
+    }
+
+    // Close drawer on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSavedDrawer();
+      }
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      populateQuickJumpSelect();
+      updateSavedCounter();
+      renderHomepageGrid();
+    });
+  </script>
+</body>
+</html>
